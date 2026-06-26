@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>🌸 Kanini's Dough ✨</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c3fc5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kanini's Dough">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --pu:#6c3fc5;--pu-mid:#9b6fe0;--pu-soft:#c4a0f0;--pu-pale:#ede2ff;--pu-bg:#f5eeff;
+  --pk:#f472b6;--pk-pale:#fce7f3;--pk-b:#f9a8d4;
+  --mt:#34d399;--mt-pale:#d1fae5;--mt-b:#6ee7b7;
+  --gd:#f59e0b;--gd-pale:#fef3c7;--gd-b:#fcd34d;
+  --s0:#f5eeff;--s1:#ede2ff;--s2:#ffffff;
+  --tp:#2d1b69;--ts:#6b4fa0;--tm:#a78bca;
+  --bd:rgba(108,63,197,.15);--bds:rgba(108,63,197,.28);
+  --r:14px;
+  --ta:var(--pu);--bga:var(--pu-pale);--ba:var(--pu-soft);
+  --fa:var(--pu);--fah:#5730a8;--oa:#fff;
+  --tsu:#065f46;--bsu:var(--mt-pale);--bsu-b:var(--mt-b);
+  --td:#9f1239;--bd2:#ffe4e6;--bd-b:#fda4af;
+  --tw:#92400e;--bw:var(--gd-pale);--bw-b:var(--gd-b);
+  --font:'Nunito',system-ui,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{
+  --s0:#1a0f2e;--s1:#261545;--s2:#321c57;
+  --tp:#f0e8ff;--ts:#c4a0f0;--tm:#8b6bbf;
+  --bd:rgba(196,160,240,.15);--bds:rgba(196,160,240,.28);
+  --ta:#c4a0f0;--bga:#261545;--ba:#6c3fc5;
+  --fa:#9b6fe0;--fah:#c4a0f0;--oa:#1a0f2e;
+  --tsu:#6ee7b7;--bsu:#064e3b;--bsu-b:#34d399;
+  --td:#fda4af;--bd2:#4c0519;--bd-b:#f472b6;
+  --tw:#fcd34d;--bw:#451a03;--bw-b:#f59e0b;
+}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:var(--font);background:var(--s0);color:var(--tp);min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+.app{width:100%;max-width:430px;min-height:100vh;background:var(--s0);position:relative;display:flex;flex-direction:column;}
+.header{padding:1rem;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#9b6fe0,#c084fc,#f472b6);border-radius:0 0 24px 24px;position:relative;overflow:hidden;}
+.header::before{content:"✿ ✦ ✿ ✦ ✿ ✦ ✿ ✦ ✿ ✦ ✿";position:absolute;bottom:4px;left:0;right:0;font-size:10px;color:rgba(255,255,255,.3);text-align:center;letter-spacing:4px;pointer-events:none;}
+.header-title{font-size:22px;font-weight:800;color:#fff;}
+.header-sub{font-size:11px;color:rgba(255,255,255,.8);}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);display:inline-block;margin-right:4px;transition:background .3s;}
+.sync-dot.ok{background:#6ee7b7;}.sync-dot.err{background:#fda4af;}.sync-dot.busy{background:#fcd34d;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.tab-bar{display:flex;background:var(--s2);border-radius:16px;margin:.75rem .75rem 0;padding:4px;box-shadow:0 2px 12px rgba(108,63,197,.12);position:sticky;top:8px;z-index:10;}
+.tab-btn{flex:1;padding:.5rem 0;font-size:10px;font-weight:700;background:none;border:none;cursor:pointer;color:var(--tm);border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--font);transition:all .15s;}
+.tab-btn i{font-size:16px;}
+.tab-btn.active{background:var(--pu);color:#fff;box-shadow:0 2px 8px rgba(108,63,197,.35);}
+.content{padding:.75rem 0 5rem;flex:1;}
+.stitle{font-size:11px;font-weight:800;color:var(--tm);text-transform:uppercase;letter-spacing:.1em;margin:1.25rem 0 .5rem;padding:0 1rem;}
+.card{background:var(--s2);border:1.5px solid var(--bd);border-radius:18px;padding:1rem 1.25rem;margin:0 1rem;}
+.scard{background:linear-gradient(135deg,#d1fae5,#a7f3d0);border:1.5px solid var(--mt-b);border-radius:18px;padding:1rem 1.25rem;margin:0 1rem;}
+.bkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 1rem;}
+.bkcard{background:var(--s2);border:1.5px solid var(--bd);border-radius:18px;padding:.85rem .5rem;display:flex;flex-direction:column;gap:3px;align-items:center;text-align:center;}
+.bkicon{font-size:24px;line-height:1;margin-bottom:3px;}
+.bklabel{font-size:10px;color:var(--ts);font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
+.bkamt{font-size:14px;font-weight:800;}
+.bksub{font-size:9px;color:var(--tm);}
+.txlist{padding:0 1rem;display:flex;flex-direction:column;gap:6px;}
+.txi{display:flex;justify-content:space-between;align-items:center;background:var(--s2);border:1.5px solid var(--bd);border-radius:14px;padding:.65rem .85rem;}
+.txdesc{font-size:13px;font-weight:600;}
+.txdate{font-size:11px;color:var(--tm);margin-top:1px;}
+.txamt{font-size:13px;font-weight:800;white-space:nowrap;}
+.cr{color:#065f46;}.db{color:#9f1239;}
+.btn{background:var(--s2);border:1.5px solid var(--bds);border-radius:14px;padding:.75rem 1rem;font-size:13px;font-weight:700;color:var(--tp);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font);transition:all .12s;}
+.btn:hover{background:var(--s1);}.btn:active{transform:scale(.97);}
+.btn.primary{background:linear-gradient(135deg,var(--pu),var(--pu-mid));color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(108,63,197,.3);}
+.btn.primary:hover{background:linear-gradient(135deg,#5730a8,var(--pu));}
+.btn.success{background:var(--mt-pale);color:var(--tsu);border-color:var(--mt-b);}
+.btn.warn{background:var(--pk-pale);color:#9f1239;border-color:var(--pk-b);}
+.brow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 1rem;}
+.movl{position:fixed;inset:0;background:rgba(45,27,105,.55);display:flex;align-items:flex-end;justify-content:center;z-index:100;animation:fi .15s ease;}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.mov{background:var(--s2);border-radius:24px 24px 0 0;padding:1.5rem 1.25rem 2.5rem;width:100%;max-width:430px;animation:su .2s ease;border-top:3px solid var(--pu-soft);}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.movt{font-size:18px;font-weight:800;margin-bottom:1.25rem;color:var(--pu);}
+.mov input,.mov select,.mov textarea{width:100%;border:1.5px solid var(--bds);border-radius:12px;padding:.75rem .85rem;font-size:15px;color:var(--tp);background:var(--s1);margin-bottom:.75rem;font-family:var(--font);outline:none;-webkit-appearance:none;font-weight:600;}
+.mov input:focus{border-color:var(--pu-mid);}
+.merr{font-size:12px;color:var(--td);min-height:16px;margin-bottom:.5rem;font-weight:700;}
+.mbtns{display:flex;gap:8px;}.mbtns .btn{flex:1;}
+.pin-screen{position:fixed;inset:0;background:linear-gradient(160deg,#4c1d95,#7c3aed,#c084fc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;z-index:200;padding:2rem 1rem;}
+.pin-title{font-size:20px;font-weight:800;color:#fff;}
+.pin-sub{font-size:13px;color:rgba(255,255,255,.75);margin-top:-1rem;}
+.pin-dots{display:flex;gap:14px;}
+.pin-dot{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.5);transition:all .15s;}
+.pin-dot.filled{background:#fff;border-color:#fff;transform:scale(1.1);}
+.pin-err{font-size:13px;color:#fda4af;min-height:18px;font-weight:700;}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:260px;}
+.pin-key{background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.25);border-radius:16px;padding:1.1rem;font-size:24px;font-weight:700;cursor:pointer;text-align:center;color:#fff;user-select:none;transition:all .1s;}
+.pin-key:active{background:rgba(255,255,255,.3);transform:scale(.95);}
+.citem{display:flex;justify-content:space-between;align-items:center;background:var(--s2);border:1.5px solid var(--bd);border-radius:14px;padding:.75rem .85rem;}
+.clist{padding:0 1rem;display:flex;flex-direction:column;gap:7px;}
+.badge{display:inline-block;font-size:11px;padding:4px 10px;border-radius:99px;font-weight:700;}
+.badge-pending{background:var(--gd-pale);color:#92400e;}
+.badge-approved{background:var(--mt-pale);color:#065f46;}
+.badge-rejected{background:#ffe4e6;color:#9f1239;}
+.prow{display:flex;justify-content:space-between;align-items:center;background:var(--s2);border:1.5px solid var(--bd);border-radius:14px;padding:.85rem;cursor:pointer;margin-bottom:7px;}
+.prow:hover{background:var(--s1);}
+.aibox{font-size:13px;color:var(--ts);background:var(--pu-pale);border-left:4px solid var(--pu-mid);border-radius:0 14px 14px 0;padding:.85rem;margin:.75rem 1rem 0;line-height:1.6;font-weight:600;}
+.ldots{display:inline-flex;gap:4px;}
+.ldots span{width:7px;height:7px;border-radius:50%;background:var(--pu-mid);animation:bk 1.2s infinite;}
+.ldots span:nth-child(2){animation-delay:.2s;}.ldots span:nth-child(3){animation-delay:.4s;}
+@keyframes bk{0%,80%,100%{opacity:.2}40%{opacity:1}}
+.empty{text-align:center;color:var(--tm);font-size:13px;font-weight:600;padding:2rem 1rem;}
+.empty::before{display:block;font-size:28px;margin-bottom:8px;content:"🧶";}
+.irow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px dashed var(--bd);}
+.irow:last-child{border-bottom:none;}
+.ilabel{font-size:13px;color:var(--ts);font-weight:600;}
+.ival{font-size:13px;font-weight:800;}
+.shero{text-align:center;padding:1.5rem 1rem 1rem;}
+.shero-l{font-size:12px;color:var(--ts);font-weight:700;margin-bottom:4px;}
+.shero-a{font-size:42px;font-weight:800;color:var(--pu);}
+.toast{position:fixed;bottom:6rem;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--pu),var(--pu-mid));color:#fff;padding:.65rem 1.4rem;border-radius:99px;font-size:13px;font-weight:700;z-index:300;animation:ti .2s ease,to .3s ease 2.2s forwards;white-space:nowrap;box-shadow:0 4px 16px rgba(108,63,197,.35);}
+@keyframes ti{from{opacity:0;transform:translateX(-50%) translateY(10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes to{from{opacity:1}to{opacity:0}}
+.splash{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;gap:1rem;text-align:center;background:linear-gradient(160deg,#4c1d95,#7c3aed,#c084fc);}
+.splash h2{font-size:22px;font-weight:800;color:#fff;}
+.splash p{font-size:13px;color:rgba(255,255,255,.8);line-height:1.6;font-weight:600;}
+/* Learn cards */
+.learn-card{background:var(--s2);border:1.5px solid var(--bd);border-radius:18px;padding:1rem 1.1rem;margin:0 1rem 10px;cursor:pointer;transition:all .15s;}
+.learn-card:hover{background:var(--s1);}
+.learn-card-q{font-size:14px;font-weight:700;color:var(--pu);margin-bottom:4px;}
+.learn-card-tag{font-size:10px;font-weight:700;background:var(--pu-pale);color:var(--pu);padding:2px 8px;border-radius:99px;display:inline-block;}
+/* Wish cards */
+.wish-card{background:var(--s2);border:1.5px solid var(--bd);border-radius:18px;padding:.85rem;margin:0 1rem 8px;display:flex;justify-content:space-between;align-items:center;}
+/* Budget bar */
+.budget-bar-wrap{height:10px;background:rgba(0,0,0,.08);border-radius:99px;overflow:hidden;margin:6px 0;}
+.budget-bar{height:100%;border-radius:99px;transition:width .4s;}
+/* msg bubble */
+.msg-bubble{background:var(--pu-pale);border-radius:0 12px 12px 12px;padding:.6rem .85rem;font-size:13px;font-weight:600;color:var(--pu);margin-top:4px;line-height:1.5;}
+.msg-from-me{background:#fff;border:1.5px solid var(--bd);border-radius:12px 0 12px 12px;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="app-root"></div>
+  <div id="pin-layer"></div>
+  <div id="modal-layer"></div>
+  <div id="toast-layer"></div>
+</div>
+<script>
+// ═══════════════════════════════════════════════════════════
+// CONFIG
+// ═══════════════════════════════════════════════════════════
+const CONFIG = {
+  childName:"Kanini",
+  parentPin:"1234",
+  allowance:1000,
+  split:{savings:0.50,spending:0.40,charity:0.10},
+  interestRate:0.05,
+  overdraftLimit:500,
+  overdraftInterestRate:0.15,
+  hustleMatchRate:0.50,
+  withdrawalPenalty:0.05,
+  tbillSpread:0.02,
+  milestones:[2000,5000,10000,20000,50000],
+  milestoneBonus:0.10,
+  spendCategories:["🍔 Food & snacks","🎒 School","🎮 Fun & games","👗 Clothes","🚗 Transport","🎁 Gifts","✏️ Other"],
+  charityCategories:["🐾 Animals","👧 Children","🌍 Environment","🍽️ Food","📚 Education","💊 Health","💜 Other"],
+  learnTopics:[
+    {q:"What is money and why do we use it?",tag:"Basics",answer:"Money is something everyone agrees has value so we can swap it for things we need. Long ago people traded goods directly — like fish for bread — but it was tricky! Money made trading much easier. In Kenya we use the Kenyan Shilling (KES). Every coin and note is made or approved by the government."},
+    {q:"What is saving and why does it matter?",tag:"Saving",answer:"Saving means keeping some of your money instead of spending it all. When you save, your money stays safe and grows over time with interest. It also means that if something special comes up — a trip, a gift, an emergency — you have money ready. People who save regularly almost always end up with more freedom in life."},
+    {q:"What is interest?",tag:"Saving",answer:"Interest is money you earn just for keeping your money saved somewhere. A bank or savings account says: 'If you let us hold your money, we'll add a little bit extra every month.' In your savings account you earn 5% per year — so for every KES 1,000 you save, you earn about KES 50 in a year just for doing nothing!"},
+    {q:"What is compound interest?",tag:"Saving",answer:"Compound interest is interest on top of interest — it's like a snowball rolling downhill and getting bigger. In month 1 you earn interest on KES 500. In month 2 you earn interest on KES 500 PLUS last month's interest. Over time this adds up a lot. Albert Einstein called it 'the eighth wonder of the world.'"},
+    {q:"What is a budget?",tag:"Spending",answer:"A budget is a plan for your money — deciding in advance how much to spend on different things. Instead of spending freely and running out, a budget helps you make sure your money covers what you need AND still leaves some for saving. It doesn't mean being boring — it means being in control!"},
+    {q:"What is a T-bill? What is your investment earning?",tag:"Investing",answer:"A Treasury Bill (T-bill) is when you lend money to the Kenyan government for a short time (182 days) and they pay you back with interest. It's one of the safest investments because the government almost never fails to pay back. Your investment account earns the T-bill rate PLUS an extra 2% bonus on top. That's better than most adults get!"},
+    {q:"What is inflation?",tag:"Basics",answer:"Inflation means prices go up over time. If a mandazi costs KES 10 today but KES 11 next year, that's inflation. This is why it's important that your savings earn interest — if they just sat doing nothing, inflation would slowly make them worth less. When your interest rate beats inflation, your money is actually growing in real value."},
+    {q:"What is a good way to make decisions about spending?",tag:"Spending",answer:"A helpful trick is to wait 24 hours before buying something. If you still really want it the next day, it's probably worth it. Also ask: 'Is this a need or a want?' Needs are things like food and school supplies. Wants are things that are nice but not essential. Knowing the difference helps you make smarter choices."},
+    {q:"Why is giving to charity important?",tag:"Giving",answer:"Giving some of what you have to others is one of the most powerful things a person can do. It helps people who need it, it feels genuinely good, and it teaches you that money is a tool — not just something to collect. Even giving a small amount regularly makes a real difference over time."},
+    {q:"What is entrepreneurship?",tag:"Hustle",answer:"Entrepreneurship means spotting a problem and creating something — a product, a service, a skill — that solves it and earns money. Your Hustle section is exactly this! Selling things you make, helping neighbours, teaching a skill — these are all tiny businesses. The best entrepreneurs start young, just like you."},
+  ],
+  jsonbinKey:null,
+  jsonbinId:null,
+};
+
+const DEFAULT_CHORES=[
+  {id:1,name:"Wash dishes",reward:100,splitMode:"default"},
+  {id:2,name:"Tidy bedroom",reward:50,splitMode:"default"},
+  {id:3,name:"Help with groceries",reward:150,splitMode:"default"},
+  {id:4,name:"Read for 30 min",reward:50,splitMode:"spending"},
+  {id:5,name:"Water the plants",reward:75,splitMode:"default"},
+];
+
+const DEFAULT_STATE={
+  savings:1008.37,spending:800,charity:200,investment:0,
+  overdraft:0,interestAccrued:8.37,investmentInterestAccrued:0,
+  lastInterestMonth:"2026-06",lastInvestmentInterestMonth:null,
+  lastAllowanceMonth:"2026-06",lastOverdraftInterestMonth:null,
+  tbillRate:null,tbillFetchedDate:null,
+  streakMonths:1,streakHighWater:1008.37,
+  milestonesHit:[],
+  savingsGoal:{name:"",target:0},
+  spendBudget:{amount:0,month:null},
+  wishes:[],
+  charityLog:[],
+  messages:[],
+  transactions:[
+    {id:1,desc:"Allowance — May 2026",amount:1000,date:"26 May 2026",type:"credit",bucket:"all"},
+    {id:2,desc:"Interest — May 2026",amount:4.17,date:"26 May 2026",type:"credit",bucket:"savings"},
+    {id:3,desc:"Allowance — June 2026",amount:1000,date:"26 Jun 2026",type:"credit",bucket:"all"},
+    {id:4,desc:"Interest — June 2026",amount:4.20,date:"26 Jun 2026",type:"credit",bucket:"savings"},
+  ],
+  chores:DEFAULT_CHORES,pendingChores:[],pendingWithdrawals:[],hustles:[],
+};
+
+// ═══════════════════════════════════════════════════════════
+// STATE + SYNC
+// ═══════════════════════════════════════════════════════════
+let state=null,syncStatus="busy",currentTab="home",saveTimer=null;
+let pinBuffer="",pinCallback=null;
+const getBinUrl=()=>`https://api.jsonbin.io/v3/b/${CONFIG.jsonbinId}`;
+const getHdrs=()=>({"Content-Type":"application/json","X-Master-Key":CONFIG.jsonbinKey});
+
+async function loadFromCloud(){
+  setSyncDot("busy");
+  try{
+    const r=await fetch(getBinUrl()+"/latest",{headers:getHdrs()});
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    state=Object.assign({},DEFAULT_STATE,d.record);
+    // migrate missing fields
+    if(!state.chores||!state.chores.length)state.chores=DEFAULT_CHORES;
+    ["pendingChores","pendingWithdrawals","hustles","wishes","charityLog","messages","milestonesHit"]
+      .forEach(k=>{if(!state[k])state[k]=[];});
+    if(!state.savingsGoal)state.savingsGoal={name:"",target:0};
+    if(!state.spendBudget)state.spendBudget={amount:0,month:null};
+    if(state.investment===undefined)state.investment=0;
+    if(state.investmentInterestAccrued===undefined)state.investmentInterestAccrued=0;
+    if(state.lastInvestmentInterestMonth===undefined)state.lastInvestmentInterestMonth=null;
+    if(state.lastOverdraftInterestMonth===undefined)state.lastOverdraftInterestMonth=null;
+    if(state.tbillRate===undefined)state.tbillRate=null;
+    if(state.tbillFetchedDate===undefined)state.tbillFetchedDate=null;
+    setSyncDot("ok");return true;
+  }catch(e){
+    setSyncDot("err");
+    try{const s=localStorage.getItem("kanini_dough_v1");if(s){state=JSON.parse(s);return true;}}catch(_){}
+    state=Object.assign({},DEFAULT_STATE);return false;
+  }
+}
+
+function scheduleSave(){
+  try{localStorage.setItem("kanini_dough_v1",JSON.stringify(state));}catch(_){}
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    setSyncDot("busy");
+    try{
+      const r=await fetch(getBinUrl(),{method:"PUT",headers:getHdrs(),body:JSON.stringify(state)});
+      if(!r.ok)throw new Error(r.status);
+      setSyncDot("ok");
+    }catch(e){setSyncDot("err");}
+  },600);
+}
+
+function setSyncDot(s){
+  syncStatus=s;
+  const d=document.getElementById("sync-dot");
+  if(d)d.className="sync-dot "+s;
+}
+
+// ═══════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════
+const fmt=n=>"KES "+Math.round(n).toLocaleString("en-KE");
+const fmtDate=d=>new Date(d).toLocaleDateString("en-KE",{day:"numeric",month:"short",year:"numeric"});
+const today=()=>fmtDate(new Date());
+const thisMonth=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;};
+const monthLabel=()=>new Date().toLocaleDateString("en-KE",{month:"long",year:"numeric"});
+
+function toast(msg){
+  const el=document.createElement("div");
+  el.className="toast";el.textContent=msg;
+  document.getElementById("toast-layer").appendChild(el);
+  setTimeout(()=>el.remove(),2700);
+}
+
+// ═══════════════════════════════════════════════════════════
+// AUTO CHECKS (run on open)
+// ═══════════════════════════════════════════════════════════
+function checkAutoAllowance(){
+  const now=new Date();const day=now.getDate();const month=thisMonth();
+  if(day<26||state.lastAllowanceMonth===month)return false;
+  state.savings+=Math.round(CONFIG.allowance*CONFIG.split.savings);
+  state.spending+=Math.round(CONFIG.allowance*CONFIG.split.spending);
+  state.charity+=Math.round(CONFIG.allowance*CONFIG.split.charity);
+  state.lastAllowanceMonth=month;
+  state.transactions.push({id:Date.now(),desc:`Allowance — ${monthLabel()}`,amount:1000,date:today(),type:"credit",bucket:"all"});
+  scheduleSave();return true;
+}
+
+function checkAutoInterest(){
+  const now=new Date();const day=now.getDate();const month=thisMonth();
+  if(day<26||state.lastInterestMonth===month)return 0;
+  const interest=Math.round(state.savings*(CONFIG.interestRate/12)*100)/100;
+  if(interest<=0)return 0;
+  state.savings+=interest;state.interestAccrued=(state.interestAccrued||0)+interest;
+  state.lastInterestMonth=month;
+  state.transactions.push({id:Date.now()+5,desc:`Interest — ${monthLabel()}`,amount:interest,date:today(),type:"credit",bucket:"savings"});
+  if(state.savings>=(state.streakHighWater||0)){state.streakMonths=(state.streakMonths||0)+1;state.streakHighWater=state.savings;}
+  else{state.streakMonths=0;state.streakHighWater=state.savings;}
+  scheduleSave();return interest;
+}
+
+function checkAutoInvestmentInterest(){
+  const now=new Date();const day=now.getDate();const month=thisMonth();
+  if(day<26||state.lastInvestmentInterestMonth===month)return 0;
+  if(!state.investment||state.investment<=0)return 0;
+  const annual=(state.tbillRate||0.16)+CONFIG.tbillSpread;
+  const interest=Math.round(state.investment*(annual/12)*100)/100;
+  if(interest<=0)return 0;
+  state.investment+=interest;state.investmentInterestAccrued=(state.investmentInterestAccrued||0)+interest;
+  state.lastInvestmentInterestMonth=month;
+  state.transactions.push({id:Date.now()+6,desc:`Investment return — ${monthLabel()}`,amount:interest,date:today(),type:"credit",bucket:"investment"});
+  scheduleSave();return interest;
+}
+
+function checkAutoOverdraftInterest(){
+  const now=new Date();const day=now.getDate();const month=thisMonth();
+  if(day<26||state.lastOverdraftInterestMonth===month)return 0;
+  if(!state.overdraft||state.overdraft<=0)return 0;
+  const charge=Math.round(state.overdraft*(CONFIG.overdraftInterestRate/12)*100)/100;
+  if(charge<=0)return 0;
+  state.overdraft+=charge;
+  state.lastOverdraftInterestMonth=month;
+  state.transactions.push({id:Date.now()+7,desc:`Overdraft interest — ${monthLabel()}`,amount:charge,date:today(),type:"debit",bucket:"overdraft"});
+  scheduleSave();return charge;
+}
+
+function checkMilestones(){
+  const hit=[];
+  for(const m of CONFIG.milestones){
+    if(state.savings>=m&&!(state.milestonesHit||[]).includes(m)){
+      state.milestonesHit=[...(state.milestonesHit||[]),m];
+      const bonus=Math.round(m*CONFIG.milestoneBonus);
+      state.savings+=bonus;
+      state.transactions.push({id:Date.now()+m,desc:`Milestone bonus — KES ${m.toLocaleString("en-KE")} reached!`,amount:bonus,date:today(),type:"credit",bucket:"savings"});
+      hit.push({milestone:m,bonus});
+    }
+  }
+  if(hit.length)scheduleSave();return hit;
+}
+
+async function fetchTbillRate(){
+  if(state.tbillFetchedDate===today()&&state.tbillRate!==null)return state.tbillRate;
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:200,tools:[{type:"web_search_20250305",name:"web_search"}],system:'Return ONLY JSON: {"rate":0.XXXX} for Kenya 182-day T-bill decimal rate.',messages:[{role:"user",content:"Kenya 182-day Treasury Bill current rate JSON only"}]})});
+    const data=await res.json();
+    const text=(data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("");
+    const match=text.match(/["']?rate["']?\s*:\s*(0\.\d+)/);
+    if(match){state.tbillRate=parseFloat(match[1]);state.tbillFetchedDate=today();scheduleSave();return state.tbillRate;}
+  }catch(e){}
+  return state.tbillRate;
+}
+
+// ═══════════════════════════════════════════════════════════
+// BOOT
+// ═══════════════════════════════════════════════════════════
+function loadCredentials(){
+  const key=localStorage.getItem("kd_api_key");
+  const id=localStorage.getItem("kd_bin_id");
+  if(key&&id){CONFIG.jsonbinKey=key;CONFIG.jsonbinId=id;return true;}
+  return false;
+}
+
+function showSetupScreen(){
+  document.getElementById("app-root").innerHTML=`
+    <div class="splash" style="gap:1.25rem">
+      <div style="font-size:52px">🌸</div>
+      <h2>Welcome to Kanini's Dough!</h2>
+      <p>Enter your sync credentials once to connect this device to the cloud. You only need to do this once.</p>
+      <div style="width:100%;text-align:left">
+        <div style="font-size:12px;color:rgba(255,255,255,.7);font-weight:700;margin-bottom:4px">JSONBin API Key</div>
+        <input id="setup-key" type="password" placeholder="Paste your API key..." style="width:100%;border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:.75rem;font-size:13px;color:#fff;background:rgba(255,255,255,.15);font-family:var(--font);outline:none;margin-bottom:.75rem">
+        <div style="font-size:12px;color:rgba(255,255,255,.7);font-weight:700;margin-bottom:4px">Bin ID</div>
+        <input id="setup-id" type="text" placeholder="Paste your Bin ID..." style="width:100%;border:1.5px solid rgba(255,255,255,.3);border-radius:14px;padding:.75rem;font-size:13px;color:#fff;background:rgba(255,255,255,.15);font-family:var(--font);outline:none;margin-bottom:.75rem">
+        <div id="setup-err" style="font-size:12px;color:#fda4af;font-weight:700;min-height:16px;margin-bottom:.5rem"></div>
+        <button onclick="doSetup()" style="width:100%;background:rgba(255,255,255,.9);color:#4c1d95;border:none;border-radius:14px;padding:.85rem;font-size:15px;font-weight:800;cursor:pointer;font-family:var(--font)">Connect ✨</button>
+      </div>
+      <p style="font-size:11px;opacity:.6">Ask dad for these details. They are saved only on this device.</p>
+    </div>`;
+}
+
+async function doSetup(){
+  const key=document.getElementById("setup-key").value.trim();
+  const id=document.getElementById("setup-id").value.trim();
+  const err=document.getElementById("setup-err");
+  if(!key){err.textContent="Paste your API key";return;}
+  if(!id){err.textContent="Paste your Bin ID";return;}
+  err.textContent="Checking...";
+  // Test the credentials
+  try{
+    const r=await fetch(`https://api.jsonbin.io/v3/b/${id}/latest`,{headers:{"Content-Type":"application/json","X-Master-Key":key}});
+    if(!r.ok){err.textContent="Wrong credentials — check and try again";return;}
+    // Save to localStorage
+    localStorage.setItem("kd_api_key",key);
+    localStorage.setItem("kd_bin_id",id);
+    CONFIG.jsonbinKey=key;CONFIG.jsonbinId=id;
+    await startApp();
+  }catch(e){err.textContent="Couldn't connect. Check your internet.";}
+}
+
+async function startApp(){
+  document.getElementById("app-root").innerHTML=`<div class="splash"><div style="font-size:52px;animation:pulse 1.5s infinite">🌸</div><h2>Loading ${CONFIG.childName}'s Dough ✨</h2><p>Connecting to the cloud...</p></div>`;
+  await loadFromCloud();
+  fetchTbillRate();
+  const paid=checkAutoAllowance();
+  const interest=checkAutoInterest();
+  const investInt=checkAutoInvestmentInterest();
+  const odInt=checkAutoOverdraftInterest();
+  const newM=checkMilestones();
+  render();
+  if(paid)toast("⭐ Allowance paid — KES 1,000!");
+  if(interest>0)setTimeout(()=>toast("🌱 Savings interest added +"+fmt(interest)),1200);
+  if(investInt>0)setTimeout(()=>toast("💎 Investment return +"+fmt(investInt)),2000);
+  if(odInt>0)setTimeout(()=>toast("⚡ Overdraft interest charged "+fmt(odInt)),2400);
+  newM.forEach((m,i)=>setTimeout(()=>toast("🏆 Milestone! KES "+m.milestone.toLocaleString("en-KE")+" reached!"),2800+i*1200));
+}
+
+async function boot(){
+  if(loadCredentials()){
+    await startApp();
+  } else {
+    showSetupScreen();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// RENDER SHELL
+// ═══════════════════════════════════════════════════════════
+function render(){
+  const unread=(state.messages||[]).filter(m=>!m.read&&m.from==="parent").length;
+  document.getElementById("app-root").innerHTML=`
+    <div class="header">
+      <div>
+        <div class="header-title">🌸 ${CONFIG.childName}'s Dough ✨</div>
+        <div class="header-sub"><span class="sync-dot ${syncStatus}" id="sync-dot"></span>${syncStatus==="ok"?"✓ Synced":"Syncing..."}</div>
+      </div>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn ${currentTab==="home"?"active":""}" onclick="setTab('home')"><i class="ti ti-home"></i>Home</button>
+      <button class="tab-btn ${currentTab==="spend"?"active":""}" onclick="setTab('spend')"><i class="ti ti-wallet"></i>Spend</button>
+      <button class="tab-btn ${currentTab==="earn"?"active":""}" onclick="setTab('earn')"><i class="ti ti-star"></i>Earn</button>
+      <button class="tab-btn ${currentTab==="invest"?"active":""}" onclick="setTab('invest')"><i class="ti ti-chart-line"></i>Invest</button>
+      <button class="tab-btn ${currentTab==="learn"?"active":""}" onclick="setTab('learn')"><i class="ti ti-bulb"></i>Learn${unread>0?` <span style="background:#f472b6;color:#fff;border-radius:99px;padding:0 5px;font-size:9px;font-weight:800">${unread}</span>`:""}</button>
+      <button class="tab-btn ${currentTab==="parent"?"active":""}" onclick="parentTab()"><i class="ti ti-lock"></i>Parent</button>
+    </div>
+    <div class="content" id="tab-content">${renderTab()}</div>`;
+}
+
+function setTab(tab){
+  currentTab=tab;
+  document.getElementById("tab-content").innerHTML=renderTab();
+  document.querySelectorAll(".tab-btn").forEach((b,i)=>{
+    b.className="tab-btn"+(["home","spend","earn","invest","learn","parent"][i]===tab?" active":"");
+  });
+  if(tab==="learn")markMessagesRead();
+}
+
+function renderTab(){
+  if(currentTab==="home")return renderHome();
+  if(currentTab==="spend")return renderSpend();
+  if(currentTab==="earn")return renderEarn();
+  if(currentTab==="invest")return renderInvest();
+  if(currentTab==="learn")return renderLearn();
+  if(currentTab==="parent")return renderParent();
+  return "";
+}
+
+// ═══════════════════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════════════════
+function renderHome(){
+  const streak=state.streakMonths||0;
+  const starsHtml=Array.from({length:5},(_,i)=>`<span style="font-size:18px;opacity:${i<Math.min(streak,5)?1:.2}">⭐</span>`).join("");
+  const nextM=CONFIG.milestones.find(m=>m>state.savings);
+  const prevM=CONFIG.milestones.filter(m=>m<=state.savings).slice(-1)[0]||0;
+  const mHtml=nextM?(()=>{
+    const pct=Math.min(100,Math.round(((state.savings-prevM)/(nextM-prevM))*100));
+    return`<div style="margin-top:8px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--tsu);margin-bottom:4px"><span>Next milestone: ${fmt(nextM)}</span><span>${pct}%</span></div>
+      <div style="height:6px;background:rgba(0,0,0,.08);border-radius:99px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:var(--mt-b);border-radius:99px;transition:width .4s"></div>
+      </div>
+      <div style="font-size:10px;color:var(--tsu);opacity:.7;margin-top:3px">${fmt(nextM-state.savings)} to go · bonus +${fmt(Math.round(nextM*CONFIG.milestoneBonus))} when you get there 🎉</div>
+    </div>`;
+  })():`<div style="margin-top:6px;font-size:11px;color:var(--tsu)">🏆 All milestones reached!</div>`;
+
+  const goal=state.savingsGoal;
+  let goalHtml;
+  if(goal&&goal.target>0){
+    const pct=Math.min(100,Math.round((state.savings/goal.target)*100));
+    goalHtml=`<div class="stitle">🎯 Savings goal — ${goal.name}</div>
+    <div style="margin:0 1rem;background:var(--bga);border:1.5px solid var(--ba);border-radius:18px;padding:.85rem 1rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+        <span style="font-size:13px;color:var(--ta);font-weight:700">${goal.name}</span>
+        <span style="font-size:13px;color:var(--ta);font-weight:800">${pct}%</span>
+      </div>
+      <div class="budget-bar-wrap"><div class="budget-bar" style="width:${pct}%;background:var(--fa)"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ta);opacity:.8">
+        <span>${fmt(state.savings)} saved</span><span>${fmt(goal.target)} goal</span>
+      </div>
+    </div>`;
+  } else {
+    goalHtml=`<div style="padding:0 1rem;margin-top:.25rem"><button class="btn" style="width:100%;font-size:12px" onclick="showSetGoalModal()"><i class="ti ti-target"></i> Set a savings goal</button></div>`;
+  }
+
+  // Chart data — running savings balance (end of each month)
+  const txSorted=[...state.transactions].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  let runBal=0;
+  const balByMonth={};
+  txSorted.forEach(t=>{
+    if(t.bucket==="savings"){runBal+=t.type==="credit"?t.amount:-t.amount;}
+    else if(t.bucket==="all"){runBal+=t.type==="credit"?Math.round(t.amount*CONFIG.split.savings):-Math.round(t.amount*CONFIG.split.savings);}
+    const d=new Date(t.date);const k=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+    balByMonth[k]=Math.max(0,Math.round(runBal));
+  });
+  const chartLabels=Object.keys(balByMonth).sort().slice(-6);
+  const chartData=chartLabels.map(k=>balByMonth[k]);
+  const chartHtml=chartLabels.length>1?`<div style="margin:0 1rem;padding:.75rem;background:var(--s2);border:1.5px solid var(--bd);border-radius:18px"><canvas id="growth-chart" height="120"></canvas></div>`:"";
+
+  const recent=[...state.transactions].reverse().slice(0,5);
+  const txHtml=recent.map(t=>`<div class="txi"><div><div class="txdesc">${t.desc}</div><div class="txdate">${t.date}</div></div><div class="txamt ${t.type==="credit"?"cr":"db"}">${t.type==="credit"?"+":"-"}${fmt(t.amount)}</div></div>`).join("")||`<div class="empty"></div>`;
+
+  setTimeout(()=>{
+    const canvas=document.getElementById("growth-chart");
+    if(!canvas)return;
+    new Chart(canvas,{type:"line",data:{labels:chartLabels.map(k=>{const[y,m]=k.split("-");return new Date(y,m-1).toLocaleDateString("en-KE",{month:"short"});}),datasets:[{data:chartData,fill:true,backgroundColor:"rgba(108,63,197,.12)",borderColor:"#9b6fe0",borderWidth:2.5,pointBackgroundColor:"#9b6fe0",pointRadius:4,pointHoverRadius:6,tension:0.4}]},options:{plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{family:"Nunito",size:10},color:"#a78bca"}},y:{grid:{color:"rgba(0,0,0,.05)"},ticks:{font:{family:"Nunito",size:10},color:"#a78bca",callback:v=>"KES "+v.toLocaleString()}}},animation:{duration:600}}});
+  },50);
+
+  return`
+    <div class="stitle">🐷 Savings</div>
+    <div class="scard">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span style="font-size:13px;color:var(--tsu);font-weight:700">🌱 Growing savings</span>
+        <span style="font-size:26px;font-weight:800;color:var(--tsu)">${fmt(state.savings)}</span>
+      </div>
+      <div style="font-size:11px;color:var(--tsu);opacity:.8;margin-top:4px">Earns 5% per year · KES ${Math.round(state.interestAccrued)} interest earned so far</div>
+      ${mHtml}
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:.6rem 1rem 0">${starsHtml}<div style="font-size:12px;color:var(--ts);font-weight:600">${streak===0?"Start your streak — keep savings growing!":streak===1?"1 month streak — keep it up!":streak+" month streak 🔥"}</div></div>
+    ${goalHtml}
+    ${chartLabels.length>1?`<div class="stitle">📈 Savings growth</div>${chartHtml}`:""}
+    <div class="stitle">✨ Buckets</div>
+    <div class="bkgrid">
+      <div class="bkcard"><div class="bkicon">🛍️</div><div class="bklabel">Spending</div><div class="bkamt">${fmt(state.spending)}</div><div class="bksub">yours to use</div></div>
+      <div class="bkcard"><div class="bkicon">💜</div><div class="bklabel">Charity</div><div class="bkamt">${fmt(state.charity)}</div><div class="bksub">give away</div></div>
+      <div class="bkcard" onclick="setTab('invest')" style="cursor:pointer;border-color:rgba(108,63,197,.3)"><div class="bkicon">💎</div><div class="bklabel">Investment</div><div class="bkamt" style="color:var(--ta)">${fmt(state.investment||0)}</div><div class="bksub">tap to view</div></div>
+    </div>
+    ${state.overdraft>0?`<div style="margin:.75rem 1rem 0;background:var(--gd-pale);border:1.5px solid var(--gd-b);border-radius:14px;padding:.75rem 1rem;font-size:12px;color:#92400e;font-weight:700">⚡ Overdraft owed: ${fmt(state.overdraft)} · interest at 15% p.a.</div>`:""}
+    <div class="stitle">📋 Recent activity</div>
+    <div class="txlist">${txHtml}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// SPEND
+// ═══════════════════════════════════════════════════════════
+function renderSpend(){
+  const budget=state.spendBudget;
+  const budgetHtml=budget&&budget.amount>0&&budget.month===thisMonth()?(()=>{
+    const spent=state.transactions.filter(t=>t.bucket==="spending"&&t.type==="debit"&&t.budgetMonth===thisMonth()).reduce((s,t)=>s+t.amount,0);
+    const pct=Math.min(100,Math.round((spent/budget.amount)*100));
+    const over=spent>budget.amount;
+    return`<div style="margin:0 1rem .75rem;background:${over?"var(--bd2)":"var(--bga)"};border:1.5px solid ${over?"var(--bd-b)":"var(--ba)"};border-radius:14px;padding:.75rem 1rem">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:${over?"var(--td)":"var(--ta)"};margin-bottom:5px">
+        <span>📊 Monthly budget</span><span>${fmt(spent)} / ${fmt(budget.amount)}</span>
+      </div>
+      <div class="budget-bar-wrap"><div class="budget-bar" style="width:${pct}%;background:${over?"var(--pk)":"var(--fa)"}"></div></div>
+      <div style="font-size:10px;color:${over?"var(--td)":"var(--ta)"};opacity:.8;margin-top:3px">${over?`Over budget by ${fmt(spent-budget.amount)} 😬`:`${fmt(budget.amount-spent)} left this month`}</div>
+    </div>`;
+  })():`<div style="padding:0 1rem .5rem"><button class="btn" style="width:100%;font-size:12px" onclick="showBudgetModal()"><i class="ti ti-chart-pie"></i> Set a spending budget</button></div>`;
+
+  const recentSpend=[...state.transactions].reverse().filter(t=>t.bucket==="spending"&&t.type==="debit").slice(0,5);
+  const catTotals={};recentSpend.forEach(t=>{const c=t.category||"Other";catTotals[c]=(catTotals[c]||0)+t.amount;});
+  const catHtml=Object.keys(catTotals).length>0?Object.entries(catTotals).sort((a,b)=>b[1]-a[1]).map(([c,a])=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0"><span style="font-weight:600">${c}</span><span style="font-weight:800;color:var(--td)">${fmt(a)}</span></div>`).join(""):"";
+
+  return`
+    <div class="shero"><div class="shero-l">🛍️ Available to spend</div><div class="shero-a">${fmt(state.spending)}</div>${state.overdraft>0?`<div style="font-size:12px;color:var(--tw);margin-top:6px;font-weight:700">⚡ ${fmt(state.overdraft)} overdraft owed to dad</div>`:""}</div>
+    ${budgetHtml}
+    <div class="brow" style="margin-bottom:.75rem">
+      <button class="btn" onclick="showSpendModal()"><i class="ti ti-minus"></i> I spent money</button>
+      <button class="btn" onclick="showCharityModal()"><i class="ti ti-heart"></i> Give to charity</button>
+    </div>
+    <div style="padding:0 1rem;margin-bottom:.5rem">
+      <button class="btn warn" style="width:100%" onclick="showWithdrawModal()"><i class="ti ti-building-bank"></i> Withdraw from savings</button>
+    </div>
+    <div style="padding:0 1rem;margin-bottom:.5rem">
+      <button class="btn" style="width:100%" onclick="showAskModal()"><i class="ti ti-bulb"></i> Ask a money question ↗</button>
+    </div>
+    <div id="ai-answer"></div>
+    ${catHtml?`<div class="stitle">📊 Recent spending by type</div><div style="margin:0 1rem;background:var(--s2);border:1.5px solid var(--bd);border-radius:14px;padding:.85rem">${catHtml}</div>`:""}
+    ${state.overdraft>0?`<div class="stitle">⚡ Overdraft</div><div style="margin:0 1rem;background:var(--gd-pale);border:1.5px solid var(--gd-b);border-radius:14px;padding:.85rem 1rem"><div style="font-size:12px;color:#92400e;font-weight:700">Borrowed from dad</div><div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-size:13px;color:#92400e;font-weight:600">Amount owed + interest at 15% p.a.</span><span style="font-size:16px;font-weight:800;color:#92400e">${fmt(state.overdraft)}</span></div></div>`:""}`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// EARN
+// ═══════════════════════════════════════════════════════════
+function splitModeLabel(m){if(m==="spending")return"→ spending";if(m==="manual")return"custom split";return"default split";}
+
+function renderEarn(){
+  const pending=state.pendingChores||[];
+  const choreItems=state.chores.map(c=>{
+    const isPending=pending.find(p=>p.choreId===c.id&&p.status==="pending");
+    const pendingItem=isPending;
+    const lastDone=pending.filter(p=>p.choreId===c.id&&p.status==="approved").slice(-1)[0];
+    return`<div class="citem">
+      <div>
+        <div style="font-size:13px;font-weight:700">${c.name}</div>
+        <div style="font-size:11px;color:var(--tm)">${fmt(c.reward)} · ${splitModeLabel(c.splitMode)}</div>
+        ${lastDone?`<div style="font-size:10px;color:var(--tsu)">Last done: ${lastDone.date}</div>`:""}
+        ${pendingItem?.note?`<div class="msg-bubble" style="font-size:11px;margin-top:4px">"${pendingItem.note}"</div>`:""}
+      </div>
+      ${isPending?`<span class="badge badge-pending">⏳ Waiting</span>`:`<button class="btn success" style="padding:5px 12px;font-size:12px" onclick="requestChore(${c.id})">Done ✓</button>`}
+    </div>`;
+  }).join("");
+
+  const done=pending.filter(p=>p.status!=="pending").slice(-5).reverse().map(p=>{
+    const c=state.chores.find(x=>x.id===p.choreId);
+    return`<div class="citem">
+      <div>
+        <div style="font-size:13px;font-weight:700">${c?.name||"Chore"}</div>
+        <div style="font-size:11px;color:var(--tm)">${p.date}</div>
+        ${p.parentNote?`<div class="msg-bubble" style="font-size:11px;margin-top:4px">💬 "${p.parentNote}"</div>`:""}
+      </div>
+      <span class="badge ${p.status==="approved"?"badge-approved":"badge-rejected"}">${p.status==="approved"?"✓ +"+fmt(p.reward):"✗ Rejected"}</span>
+    </div>`;
+  }).join("");
+
+  const hustleItems=(state.hustles||[]).slice(-5).reverse().map(h=>`
+    <div class="citem"><div><div style="font-size:13px;font-weight:700">${h.desc}</div><div style="font-size:11px;color:var(--tm)">${h.date}</div></div><span class="badge badge-approved">+${fmt(h.amount)}</span></div>`).join("")||`<div class="empty"></div>`;
+
+  return`
+    <div class="stitle">🧹 Chores to do</div>
+    <div class="clist">${choreItems}</div>
+    ${done?`<div class="stitle">📖 Chore history</div><div class="clist">${done}</div>`:""}
+    <div class="stitle">💡 My Hustle</div>
+    <div style="padding:0 1rem;margin-bottom:.75rem"><button class="btn success" style="width:100%" onclick="showHustleModal()"><i class="ti ti-bolt"></i> Record a hustle earn</button></div>
+    <div class="clist">${hustleItems}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// INVEST
+// ═══════════════════════════════════════════════════════════
+function renderInvest(){
+  const tbill=state.tbillRate;
+  const effRate=tbill!==null?tbill+CONFIG.tbillSpread:null;
+  const rateDisplay=effRate!==null?(effRate*100).toFixed(2)+"% p.a.":"Fetching...";
+  const tbillDisplay=tbill!==null?(tbill*100).toFixed(2)+"% T-bill + 2% spread":"Loading live T-bill rate...";
+  const monthlyEst=effRate!==null&&state.investment>0?fmt(Math.round(state.investment*(effRate/12)*100)/100):"—";
+  const inv=[...state.transactions].reverse().filter(t=>t.bucket==="investment").slice(0,6);
+  const txHtml=inv.map(t=>`<div class="txi"><div><div class="txdesc">${t.desc}</div><div class="txdate">${t.date}</div></div><div class="txamt ${t.type==="credit"?"cr":"db"}">${t.type==="credit"?"+":"-"}${fmt(t.amount)}</div></div>`).join("")||`<div class="empty"></div>`;
+  return`
+    <div class="stitle">💎 Investment account</div>
+    <div style="background:linear-gradient(135deg,var(--bga),#ddd6fe);border:1.5px solid var(--ba);border-radius:18px;padding:1rem 1.25rem;margin:0 1rem">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <span style="font-size:13px;color:var(--ta);font-weight:700">💎 Balance</span>
+        <span style="font-size:26px;font-weight:800;color:var(--ta)">${fmt(state.investment||0)}</span>
+      </div>
+      <div style="font-size:11px;color:var(--ta);opacity:.85;margin-top:6px;line-height:1.7">
+        ${tbillDisplay}<br>
+        <strong>Your rate: ${rateDisplay}</strong><br>
+        Est. next month's return: ${monthlyEst}
+      </div>
+      <div style="font-size:10px;color:var(--ta);opacity:.6;margin-top:4px">KES ${Math.round(state.investmentInterestAccrued||0)} total returns earned</div>
+    </div>
+    <div class="stitle">🔀 Move money</div>
+    <div style="padding:0 1rem;display:flex;flex-direction:column;gap:8px">
+      <button class="btn primary" onclick="showMoveToInvestModal()"><i class="ti ti-arrow-up"></i> Move savings → investment</button>
+      <button class="btn warn" onclick="showWithdrawInvestModal()"><i class="ti ti-arrow-down"></i> Withdraw from investment</button>
+    </div>
+    <div class="stitle">📚 How it works</div>
+    <div style="margin:0 1rem;background:var(--s2);border:1.5px solid var(--bd);border-radius:18px;padding:.85rem 1rem;font-size:12px;color:var(--ts);line-height:1.7;font-weight:600">
+      Your investment earns the Kenya 182-day Treasury Bill rate plus a 2% bonus. The T-bill is what the government pays to borrow money — super safe. Returns are added on the 26th each month. A 5% withdrawal penalty applies if you take money out early.
+    </div>
+    <div class="stitle">📋 Activity</div>
+    <div class="txlist">${txHtml}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// LEARN
+// ═══════════════════════════════════════════════════════════
+function markMessagesRead(){
+  let changed=false;
+  (state.messages||[]).forEach(m=>{if(m.from==="parent"&&!m.read){m.read=true;changed=true;}});
+  if(changed)scheduleSave();
+}
+
+function renderLearn(){
+  const msgs=(state.messages||[]).slice(-8).reverse();
+  const msgsHtml=msgs.length?msgs.map(m=>`
+    <div style="margin-bottom:10px">
+      <div style="font-size:10px;color:var(--tm);font-weight:700;margin-bottom:3px">${m.from==="parent"?"👨 Dad":"🌸 Me"} · ${m.date}</div>
+      <div class="${m.from==="parent"?"msg-bubble":"msg-bubble msg-from-me"}">${m.text}</div>
+    </div>`).join(""):`<div class="empty"></div>`;
+
+  const learnCards=CONFIG.learnTopics.map((t,i)=>`
+    <div class="learn-card" onclick="showLearnAnswer(${i})">
+      <div class="learn-card-q">${t.q}</div>
+      <div class="learn-card-tag">${t.tag}</div>
+    </div>`).join("");
+
+  return`
+    <div class="stitle">💬 Messages from dad</div>
+    <div style="padding:0 1rem">
+      ${msgsHtml}
+      <button class="btn" style="width:100%;margin-top:.5rem;font-size:12px" onclick="showSendMessageModal()"><i class="ti ti-send"></i> Send a message to dad</button>
+    </div>
+    <div class="stitle">📚 Money lessons</div>
+    <div id="learn-answer"></div>
+    ${learnCards}`;
+}
+
+function showLearnAnswer(i){
+  const t=CONFIG.learnTopics[i];
+  document.getElementById("learn-answer").innerHTML=`
+    <div style="margin:0 1rem .75rem;background:var(--pu-pale);border:1.5px solid var(--pu-soft);border-radius:18px;padding:.85rem 1rem">
+      <div style="font-size:13px;font-weight:800;color:var(--pu);margin-bottom:6px">${t.q}</div>
+      <div style="font-size:13px;color:var(--ts);line-height:1.7;font-weight:600">${t.answer}</div>
+      <button class="btn" style="margin-top:.75rem;width:100%;font-size:12px" onclick="showAskFollowUp('${encodeURIComponent(t.q)}')"><i class="ti ti-message"></i> Ask a follow-up question ↗</button>
+    </div>`;
+}
+
+async function showAskFollowUp(encodedQ){
+  const q=decodeURIComponent(encodedQ);
+  const el=document.getElementById("learn-answer");
+  if(el)el.innerHTML+='<div class="aibox"><div class="ldots"><span></span><span></span><span></span></div></div>';
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:"You are a friendly money teacher for a 10-year-old girl in Nairobi, Kenya who loves Sanrio, Roblox, Minecraft and crochet. Keep answers warm, fun, 3-5 sentences. Use simple words and Kenyan/relatable examples.",messages:[{role:"user",content:"Tell me more about: "+q}]})});
+    const data=await res.json();
+    const text=data.content?.[0]?.text||"Try again!";
+    if(el){const boxes=el.querySelectorAll(".aibox");if(boxes.length)boxes[boxes.length-1].innerHTML=text;}
+  }catch(e){if(el){const boxes=el.querySelectorAll(".aibox");if(boxes.length)boxes[boxes.length-1].innerHTML="Couldn't connect. Check internet.";}}
+}
+
+function showSendMessageModal(){
+  showModal(`<div class="movt">💬 Message dad</div>
+    <input type="text" placeholder="Type your message..." id="msg-text" autofocus>
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doSendMessage('child')">Send 💌</button></div>`);
+}
+
+function doSendMessage(from){
+  const text=document.getElementById("msg-text").value.trim();
+  if(!text){document.getElementById("m-err").textContent="Type something first";return;}
+  state.messages=state.messages||[];
+  state.messages.push({id:Date.now(),from,text,date:today(),read:false});
+  scheduleSave();closeModal();
+  toast(from==="child"?"💌 Message sent to dad!":"💌 Message sent!");
+}
+
+// ═══════════════════════════════════════════════════════════
+// PARENT
+// ═══════════════════════════════════════════════════════════
+function renderParent(){
+  const pending=(state.pendingChores||[]).filter(p=>p.status==="pending");
+  const pChoresHtml=pending.length?pending.map(p=>{
+    const c=state.chores.find(x=>x.id===p.choreId);
+    return`<div style="background:var(--mt-pale);border:1.5px solid var(--mt-b);border-radius:14px;padding:.75rem .85rem;margin-bottom:7px">
+      <div style="font-size:13px;font-weight:700">${c?.name||"Chore"}</div>
+      <div style="font-size:11px;color:var(--tm)">${p.date} · ${fmt(p.reward)}</div>
+      <input type="text" placeholder='Optional note e.g. "Great job!" ' id="pnote-${p.id}" style="margin:.5rem 0 .5rem;padding:.5rem .75rem;font-size:12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--s2);font-family:var(--font)">
+      <div style="display:flex;gap:6px">
+        <button class="btn primary" style="flex:1;padding:6px;font-size:12px" onclick="approveChore('${p.id}')">✓ Approve</button>
+        <button class="btn" style="flex:1;padding:6px;font-size:12px" onclick="rejectChore('${p.id}')">✗ Reject</button>
+      </div>
+    </div>`;
+  }).join(""):`<div class="empty"></div>`;
+
+  const pWithdrawals=(state.pendingWithdrawals||[]).filter(w=>w.status==="pending");
+  const pWHtml=pWithdrawals.length?pWithdrawals.map(w=>{
+    const penalty=Math.round(w.amount*CONFIG.withdrawalPenalty);
+    const net=w.amount-penalty;
+    const src=w.source||"savings";
+    return`<div style="background:var(--bw);border:1.5px solid var(--bw-b);border-radius:14px;padding:.75rem .85rem;margin-bottom:7px">
+      <div style="font-size:13px;font-weight:700;color:var(--tw)">${w.desc}</div>
+      <div style="font-size:11px;color:var(--tw)">${w.date} · From: ${src} · ${fmt(w.amount)}</div>
+      <div style="font-size:11px;color:var(--tw);margin-bottom:.5rem">Penalty: −${fmt(penalty)} · Net payout: ${fmt(net)}</div>
+      <input type="text" placeholder="Optional note for Kanini..." id="wnote-${w.id}" style="margin:.25rem 0 .5rem;padding:.5rem .75rem;font-size:12px;border:1px solid var(--bd);border-radius:8px;width:100%;background:var(--s2);font-family:var(--font)">
+      <div style="display:flex;gap:6px">
+        <button class="btn primary" style="flex:1;padding:6px;font-size:12px" onclick="approveWithdrawal('${w.id}')">✓ Approve</button>
+        <button class="btn" style="flex:1;padding:6px;font-size:12px" onclick="rejectWithdrawal('${w.id}')">✗ Reject</button>
+      </div>
+    </div>`;
+  }).join(""):`<div class="empty"></div>`;
+
+  const unreadChild=(state.messages||[]).filter(m=>m.from==="child"&&!m.read).length;
+  const recentMsgs=(state.messages||[]).slice(-5).reverse();
+  const msgsHtml=recentMsgs.length?recentMsgs.map(m=>`
+    <div style="margin-bottom:8px">
+      <div style="font-size:10px;color:var(--tm);font-weight:700">${m.from==="parent"?"👨 You":"🌸 Kanini"} · ${m.date}</div>
+      <div class="${m.from==="parent"?"msg-bubble":"msg-bubble msg-from-me"}">${m.text}</div>
+    </div>`).join(""):`<div class="empty"></div>`;
+
+  return`
+    <div class="stitle">✅ Pending chore approvals</div>
+    <div style="padding:0 1rem">${pChoresHtml}</div>
+    <div class="stitle">💰 Pending withdrawals</div>
+    <div style="padding:0 1rem">${pWHtml}</div>
+    <div class="stitle">💬 Messages ${unreadChild>0?`<span style="background:var(--pk);color:#fff;border-radius:99px;padding:1px 7px;font-size:10px;font-weight:800">${unreadChild} new</span>`:""}</div>
+    <div style="padding:0 1rem">
+      ${msgsHtml}
+      <button class="btn" style="width:100%;margin-top:.5rem;font-size:12px" onclick="showParentMessageModal()"><i class="ti ti-send"></i> Send message to Kanini</button>
+    </div>
+    <div class="stitle">⚙️ Actions</div>
+    <div style="padding:0 1rem">
+      <div class="prow" onclick="showAllowanceModal()"><span style="font-size:13px;font-weight:700">Pay allowance manually</span><span style="font-size:11px;color:var(--tm)">Auto on 26th</span></div>
+      <div class="prow" onclick="showGrantModal()"><span style="font-size:13px;font-weight:700">Grant overdraft</span><i class="ti ti-chevron-right"></i></div>
+      <div class="prow" onclick="showRepayModal()"><span style="font-size:13px;font-weight:700">Record overdraft repayment</span><i class="ti ti-chevron-right"></i></div>
+      <div class="prow" onclick="showGiftModal()"><span style="font-size:13px;font-weight:700">🎁 Gifts & sundry</span><i class="ti ti-chevron-right"></i></div>
+      <div class="prow" onclick="showAddChoreModal()"><span style="font-size:13px;font-weight:700">Add chore / task</span><i class="ti ti-chevron-right"></i></div>
+      <div class="prow" onclick="showSetGoalModal()"><span style="font-size:13px;font-weight:700">${state.savingsGoal?.target>0?"Edit savings goal":"Set savings goal"}</span><i class="ti ti-target"></i></div>
+      <div class="prow" onclick="showWishesModal()"><span style="font-size:13px;font-weight:700">🌟 Manage wish list</span><i class="ti ti-chevron-right"></i></div>
+      <div class="prow" onclick="showCharityImpactModal()"><span style="font-size:13px;font-weight:700">💜 Charity impact</span><i class="ti ti-chevron-right"></i></div>
+      <div class="prow" onclick="doApplyInterest()"><span style="font-size:13px;font-weight:700">Apply interest manually</span><span style="font-size:11px;color:var(--tm)">Auto on 26th</span></div>
+      <div class="prow" onclick="doRefresh()"><span style="font-size:13px;font-weight:700">Refresh from cloud</span><i class="ti ti-refresh"></i></div>
+      <div class="prow" onclick="doForgetDevice()"><span style="font-size:13px;font-weight:700;color:var(--td)">Forget this device</span><i class="ti ti-trash" style="color:var(--td)"></i></div>
+    </div>
+    <div class="stitle">📊 Summary</div>
+    <div class="card">
+      <div class="irow"><span class="ilabel">Savings</span><span class="ival">${fmt(state.savings)}</span></div>
+      <div class="irow"><span class="ilabel">Investment</span><span class="ival" style="color:var(--ta)">${fmt(state.investment||0)}</span></div>
+      <div class="irow"><span class="ilabel">Spending</span><span class="ival">${fmt(state.spending)}</span></div>
+      <div class="irow"><span class="ilabel">Charity</span><span class="ival">${fmt(state.charity)}</span></div>
+      <div class="irow"><span class="ilabel">Overdraft owed</span><span class="ival" style="color:var(--tw)">${fmt(state.overdraft)}</span></div>
+      <div class="irow"><span class="ilabel">Savings interest earned</span><span class="ival" style="color:var(--tsu)">${fmt(state.interestAccrued)}</span></div>
+      <div class="irow"><span class="ilabel">Investment returns earned</span><span class="ival" style="color:var(--ta)">${fmt(state.investmentInterestAccrued||0)}</span></div>
+      <div class="irow"><span class="ilabel">Savings streak</span><span class="ival">${state.streakMonths||0} month${(state.streakMonths||0)===1?"":"s"} ⭐</span></div>
+      <div class="irow"><span class="ilabel">Milestones hit</span><span class="ival">${(state.milestonesHit||[]).length} / ${CONFIG.milestones.length} 🏆</span></div>
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════
+// MODAL HELPERS
+// ═══════════════════════════════════════════════════════════
+function showModal(html){document.getElementById("modal-layer").innerHTML=`<div class="movl" onclick="if(event.target.classList.contains('movl'))closeModal()"><div class="mov">${html}</div></div>`;}
+function closeModal(){document.getElementById("modal-layer").innerHTML="";}
+
+// ═══════════════════════════════════════════════════════════
+// SPEND MODALS
+// ═══════════════════════════════════════════════════════════
+function showSpendModal(){
+  const cats=CONFIG.spendCategories.map(c=>`<option>${c}</option>`).join("");
+  showModal(`<div class="movt">🛍️ I spent money</div>
+    <input type="text" placeholder="What did you buy?" id="m-desc" autofocus>
+    <select id="m-cat"><option value="">Pick a category...</option>${cats}</select>
+    <input type="number" placeholder="Amount (KES)" id="m-amt" min="1" inputmode="numeric">
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doSpend()">Record</button></div>`);
+}
+
+function doSpend(){
+  const desc=document.getElementById("m-desc").value.trim();
+  const cat=document.getElementById("m-cat").value||"Other";
+  const amt=parseFloat(document.getElementById("m-amt").value);
+  if(!desc){document.getElementById("m-err").textContent="Add a description";return;}
+  if(!amt||amt<=0){document.getElementById("m-err").textContent="Enter a valid amount";return;}
+  const avail=state.spending+CONFIG.overdraftLimit-state.overdraft;
+  if(amt>avail){document.getElementById("m-err").textContent=`Max available is ${fmt(avail)}`;return;}
+  if(amt>state.spending){const borrow=amt-state.spending;state.overdraft+=borrow;state.spending=0;state.transactions.push({id:Date.now(),desc:"Overdraft for: "+desc,amount:borrow,date:today(),type:"debit",bucket:"overdraft",category:cat,budgetMonth:thisMonth()});}
+  else{state.spending-=amt;}
+  state.transactions.push({id:Date.now()+1,desc,amount:amt,date:today(),type:"debit",bucket:"spending",category:cat,budgetMonth:thisMonth()});
+  scheduleSave();closeModal();setTab("spend");toast("Recorded: "+fmt(amt));
+}
+
+function showCharityModal(){
+  const cats=CONFIG.charityCategories.map(c=>`<option>${c}</option>`).join("");
+  showModal(`<div class="movt">💜 Give to charity</div>
+    <input type="text" placeholder="Which charity or cause?" id="m-desc" autofocus>
+    <select id="m-cat"><option value="">Pick a cause type...</option>${cats}</select>
+    <input type="number" placeholder="Amount (KES)" id="m-amt" min="1" inputmode="numeric">
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doCharity()">Give 💜</button></div>`);
+}
+
+function doCharity(){
+  const desc=document.getElementById("m-desc").value.trim();
+  const cat=document.getElementById("m-cat").value||"Other";
+  const amt=parseFloat(document.getElementById("m-amt").value);
+  if(!desc){document.getElementById("m-err").textContent="Add a description";return;}
+  if(!amt||amt<=0||amt>state.charity){document.getElementById("m-err").textContent=`Max is ${fmt(state.charity)}`;return;}
+  state.charity-=amt;
+  state.charityLog=state.charityLog||[];
+  state.charityLog.push({id:Date.now(),desc,category:cat,amount:amt,date:today()});
+  state.transactions.push({id:Date.now(),desc:"Charity: "+desc,amount:amt,date:today(),type:"debit",bucket:"charity",category:cat});
+  scheduleSave();closeModal();setTab("home");toast("Given: "+fmt(amt)+" 💜");
+}
+
+function showBudgetModal(){
+  showModal(`<div class="movt">📊 Set spending budget</div>
+    <p style="font-size:13px;color:var(--ts);margin-bottom:.75rem;font-weight:600">Set a monthly limit for your spending bucket.</p>
+    <input type="number" placeholder="Monthly budget (KES)" id="b-amt" min="1" inputmode="numeric" value="${state.spendBudget?.amount||""}">
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doSetBudget()">Set budget</button></div>`);
+}
+
+function doSetBudget(){
+  const amt=parseFloat(document.getElementById("b-amt").value);
+  if(!amt||amt<=0){document.getElementById("m-err").textContent="Enter a valid amount";return;}
+  state.spendBudget={amount:amt,month:thisMonth()};
+  scheduleSave();closeModal();setTab("spend");toast("Budget set: "+fmt(amt));
+}
+
+function showAskModal(){
+  showModal(`<div class="movt">💡 Ask a money question</div>
+    <input type="text" placeholder="e.g. What is inflation?" id="m-question" autofocus>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="sendQuestion()">Ask ↗</button></div>`);
+}
+
+async function sendQuestion(){
+  const q=document.getElementById("m-question").value.trim();
+  if(!q)return;
+  closeModal();
+  const el=document.getElementById("ai-answer");
+  if(el)el.innerHTML='<div class="aibox"><div class="ldots"><span></span><span></span><span></span></div></div>';
+  try{
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,system:"You are a friendly money teacher for a 10-year-old girl in Nairobi, Kenya who loves Sanrio, Roblox, Minecraft and crochet. 2-4 sentences, warm and fun, simple words, Kenyan examples.",messages:[{role:"user",content:q}]})});
+    const data=await res.json();
+    const text=data.content?.[0]?.text||"Try again!";
+    if(el)el.innerHTML=`<div class="aibox">${text}</div>`;
+  }catch(e){if(el)el.innerHTML='<div class="aibox" style="color:var(--td)">Couldn\'t connect. Check internet.</div>';}
+}
+
+// ═══════════════════════════════════════════════════════════
+// WITHDRAWAL MODALS
+// ═══════════════════════════════════════════════════════════
+function showWithdrawModal(){
+  showModal(`<div class="movt">🏦 Withdraw from savings</div>
+    <div style="background:var(--pk-pale);border:1.5px solid var(--pk-b);border-radius:12px;padding:.75rem;margin-bottom:.75rem;font-size:12px;color:#9f1239;line-height:1.7;font-weight:700">
+      ⚠️ Before you withdraw:<br>· 5% penalty deducted<br>· Savings streak resets to zero ⭐<br>· Dad must approve first
+    </div>
+    <input type="text" placeholder="What do you need it for?" id="w-desc" autofocus>
+    <input type="number" placeholder="Amount (KES)" id="w-amt" min="1" max="${state.savings}" inputmode="numeric" oninput="withdrawPreview()">
+    <div id="w-preview" style="font-size:12px;color:var(--tm);margin-bottom:.5rem;min-height:16px;font-weight:700"></div>
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doRequestWithdrawal('savings')">Request withdrawal</button></div>`);
+}
+
+function withdrawPreview(){
+  const amt=parseFloat(document.getElementById("w-amt").value)||0;
+  const el=document.getElementById("w-preview");
+  if(!amt){el.textContent="";return;}
+  const p=Math.round(amt*CONFIG.withdrawalPenalty);
+  el.textContent=`You'll receive ${fmt(amt-p)} (penalty: −${fmt(p)})`;
+  el.style.color="var(--tw)";
+}
+
+function doRequestWithdrawal(source){
+  const desc=document.getElementById("w-desc").value.trim();
+  const amt=parseFloat(document.getElementById("w-amt").value);
+  if(!desc){document.getElementById("m-err").textContent="Tell dad what you need it for";return;}
+  if(!amt||amt<=0){document.getElementById("m-err").textContent="Enter an amount";return;}
+  const bal=source==="investment"?(state.investment||0):state.savings;
+  if(amt>bal){document.getElementById("m-err").textContent=`Not enough in ${source} (${fmt(bal)})`;return;}
+  state.pendingWithdrawals=state.pendingWithdrawals||[];
+  state.pendingWithdrawals.push({id:"pw_"+Date.now(),desc,amount:amt,date:today(),status:"pending",source});
+  scheduleSave();closeModal();setTab("spend");toast("Request sent to dad 📨");
+}
+
+function approveWithdrawal(id){
+  const w=(state.pendingWithdrawals||[]).find(x=>x.id===id);if(!w)return;
+  const note=(document.getElementById("wnote-"+id)||{}).value?.trim()||"";
+  const penalty=Math.round(w.amount*CONFIG.withdrawalPenalty);
+  const net=w.amount-penalty;
+  w.status="approved";w.parentNote=note;
+  const src=w.source||"savings";
+  if(src==="investment")state.investment-=w.amount;
+  else state.savings-=w.amount;
+  state.spending+=net;
+  const oldStreak=state.streakMonths||0;
+  state.streakMonths=0;state.streakHighWater=state.savings;
+  state.transactions.push({id:Date.now(),desc:`${src==="investment"?"Investment":"Savings"} withdrawal: ${w.desc}`,amount:w.amount,date:today(),type:"debit",bucket:src});
+  state.transactions.push({id:Date.now()+1,desc:"Withdrawal penalty (5%)",amount:penalty,date:today(),type:"debit",bucket:src});
+  state.transactions.push({id:Date.now()+2,desc:"Withdrawal to spending: "+w.desc,amount:net,date:today(),type:"credit",bucket:"spending"});
+  if(note){state.messages=state.messages||[];state.messages.push({id:Date.now()+3,from:"parent",text:`✅ Withdrawal approved: ${w.desc}. ${note}`,date:today(),read:false});}
+  scheduleSave();setTab("parent");toast(`Approved! Streak reset from ${oldStreak} → 0 ⭐`);
+}
+
+function rejectWithdrawal(id){
+  const w=(state.pendingWithdrawals||[]).find(x=>x.id===id);if(!w)return;
+  const note=(document.getElementById("wnote-"+id)||{}).value?.trim()||"";
+  w.status="rejected";
+  if(note){state.messages=state.messages||[];state.messages.push({id:Date.now(),from:"parent",text:`❌ Withdrawal rejected: ${w.desc}. ${note}`,date:today(),read:false});}
+  scheduleSave();setTab("parent");toast("Withdrawal rejected");
+}
+
+// ═══════════════════════════════════════════════════════════
+// CHORE ACTIONS
+// ═══════════════════════════════════════════════════════════
+function requestChore(choreId){
+  const c=state.chores.find(x=>x.id===choreId);if(!c)return;
+  state.pendingChores=state.pendingChores||[];
+  state.pendingChores.push({id:"pc_"+Date.now(),choreId,reward:c.reward,status:"pending",date:today()});
+  scheduleSave();setTab("earn");toast("Sent to dad for approval!");
+}
+
+function approveChore(id){
+  const p=state.pendingChores.find(x=>x.id===id);if(!p)return;
+  const c=state.chores.find(x=>x.id===p.choreId);
+  const mode=c?.splitMode||"default";
+  const note=(document.getElementById("pnote-"+id)||{}).value?.trim()||"";
+  if(mode==="manual"){closeModal&&closeModal();showChoreAllocModal(p,note);return;}
+  p.status="approved";p.parentNote=note;
+  const name=c?.name||"Chore";
+  if(mode==="spending"){state.spending+=p.reward;state.transactions.push({id:Date.now(),desc:name+" reward",amount:p.reward,date:today(),type:"credit",bucket:"spending"});}
+  else{
+    const sav=Math.round(p.reward*CONFIG.split.savings);
+    const spe=Math.round(p.reward*CONFIG.split.spending);
+    const cha=p.reward-sav-spe;
+    state.savings+=sav;state.spending+=spe;state.charity+=cha;
+    state.transactions.push({id:Date.now(),desc:name+" (savings)",amount:sav,date:today(),type:"credit",bucket:"savings"});
+    state.transactions.push({id:Date.now()+1,desc:name+" (spending)",amount:spe,date:today(),type:"credit",bucket:"spending"});
+    if(cha>0)state.transactions.push({id:Date.now()+2,desc:name+" (charity)",amount:cha,date:today(),type:"credit",bucket:"charity"});
+  }
+  if(note){state.messages=state.messages||[];state.messages.push({id:Date.now()+5,from:"parent",text:`⭐ Chore approved: ${name}. ${note}`,date:today(),read:false});}
+  const newM=checkMilestones();
+  scheduleSave();setTab("parent");toast("Approved! "+fmt(p.reward)+" paid");
+  newM.forEach((m,i)=>setTimeout(()=>toast("🏆 Milestone! KES "+m.milestone.toLocaleString("en-KE")+"!"),800+i*1200));
+}
+
+function showChoreAllocModal(p,note){
+  const c=state.chores.find(x=>x.id===p.choreId);
+  showModal(`<div class="movt">Allocate chore reward</div>
+    <p style="font-size:13px;color:var(--ts);margin-bottom:.75rem;font-weight:600">${c?.name||"Chore"} · ${fmt(p.reward)}</p>
+    ${["Savings|ca-sav","Spending|ca-spe","Charity|ca-cha"].map(x=>{const[l,id]=x.split("|");return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem"><span style="font-size:13px;color:var(--ts);width:70px;font-weight:700">${l}</span><input type="number" id="${id}" placeholder="0" min="0" inputmode="numeric" style="flex:1;margin:0" oninput="choreAllocChanged(${p.reward})"></div>`;}).join("")}
+    <div id="ca-note" style="font-size:12px;color:var(--tm);margin-bottom:.5rem;font-weight:700">Must add up to ${fmt(p.reward)}</div>
+    <div class="merr" id="ca-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doChoreAllocApprove('${p.id}',${p.reward},'${encodeURIComponent(note||"")}')">Approve & pay</button></div>`);
+}
+
+function choreAllocChanged(total){
+  const s=parseFloat(document.getElementById("ca-sav").value)||0;
+  const sp=parseFloat(document.getElementById("ca-spe").value)||0;
+  const c=parseFloat(document.getElementById("ca-cha").value)||0;
+  const rem=Math.round((total-(s+sp+c))*100)/100;
+  const el=document.getElementById("ca-note");
+  if(rem>0){el.textContent="KES "+Math.round(rem).toLocaleString("en-KE")+" still to allocate";el.style.color="var(--tw)";}
+  else if(rem<0){el.textContent="Over by KES "+Math.abs(Math.round(rem)).toLocaleString("en-KE");el.style.color="var(--td)";}
+  else{el.textContent="✓ Fully allocated";el.style.color="var(--tsu)";}
+}
+
+function doChoreAllocApprove(pid,total,encodedNote){
+  const sav=parseFloat(document.getElementById("ca-sav").value)||0;
+  const spe=parseFloat(document.getElementById("ca-spe").value)||0;
+  const cha=parseFloat(document.getElementById("ca-cha").value)||0;
+  const alloc=Math.round((sav+spe+cha)*100)/100;
+  if(Math.abs(alloc-total)>0.5){document.getElementById("ca-err").textContent="Must add up to "+fmt(total);return;}
+  const p=state.pendingChores.find(x=>x.id===pid);if(!p)return;
+  const c=state.chores.find(x=>x.id===p.choreId);
+  const name=c?.name||"Chore";
+  const note=decodeURIComponent(encodedNote||"");
+  p.status="approved";p.parentNote=note;
+  if(sav>0){state.savings+=sav;state.transactions.push({id:Date.now(),desc:name+" (savings)",amount:sav,date:today(),type:"credit",bucket:"savings"});}
+  if(spe>0){state.spending+=spe;state.transactions.push({id:Date.now()+1,desc:name+" (spending)",amount:spe,date:today(),type:"credit",bucket:"spending"});}
+  if(cha>0){state.charity+=cha;state.transactions.push({id:Date.now()+2,desc:name+" (charity)",amount:cha,date:today(),type:"credit",bucket:"charity"});}
+  if(note){state.messages=state.messages||[];state.messages.push({id:Date.now()+5,from:"parent",text:`⭐ Chore approved: ${name}. ${note}`,date:today(),read:false});}
+  const newM=checkMilestones();
+  scheduleSave();closeModal();setTab("parent");toast("Approved! "+fmt(total)+" paid");
+  newM.forEach((m,i)=>setTimeout(()=>toast("🏆 Milestone! KES "+m.milestone.toLocaleString("en-KE")+"!"),800+i*1200));
+}
+
+function rejectChore(id){
+  const p=state.pendingChores.find(x=>x.id===id);if(!p)return;
+  p.status="rejected";scheduleSave();setTab("parent");toast("Chore rejected");
+}
+
+// ═══════════════════════════════════════════════════════════
+// HUSTLE
+// ═══════════════════════════════════════════════════════════
+function showHustleModal(){
+  showModal(`<div class="movt">💡 My Hustle</div>
+    <input type="text" placeholder="What did you do? e.g. Sold bead bracelets" id="m-desc" autofocus>
+    <input type="number" placeholder="Total earned (KES)" id="m-amt" min="1" inputmode="numeric" oninput="hustleAllocChanged()">
+    <div style="font-size:12px;color:var(--ts);margin-bottom:.5rem;font-weight:700">Allocate across buckets:</div>
+    ${["Savings|h-sav","Spending|h-spe","Charity|h-cha"].map(x=>{const[l,id]=x.split("|");return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem"><span style="font-size:13px;color:var(--ts);width:70px;font-weight:700">${l}</span><input type="number" id="${id}" placeholder="0" min="0" inputmode="numeric" style="flex:1;margin:0" oninput="hustleAllocChanged()"></div>`;}).join("")}
+    <div id="h-note" style="font-size:12px;color:var(--tm);margin-bottom:.5rem;font-weight:700">Enter total first</div>
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doHustle()">Record 💡</button></div>`);
+}
+
+function hustleAllocChanged(){
+  const amt=parseFloat(document.getElementById("m-amt")?.value)||0;
+  const s=parseFloat(document.getElementById("h-sav")?.value)||0;
+  const sp=parseFloat(document.getElementById("h-spe")?.value)||0;
+  const c=parseFloat(document.getElementById("h-cha")?.value)||0;
+  const rem=Math.round((amt-(s+sp+c))*100)/100;
+  const el=document.getElementById("h-note");if(!el)return;
+  if(!amt){el.textContent="Enter total first";el.style.color="var(--tm)";}
+  else if(rem>0){el.textContent="KES "+Math.round(rem).toLocaleString("en-KE")+" still to allocate";el.style.color="var(--tw)";}
+  else if(rem<0){el.textContent="Over by KES "+Math.abs(Math.round(rem)).toLocaleString("en-KE");el.style.color="var(--td)";}
+  else{el.textContent="✓ Fully allocated";el.style.color="var(--tsu)";}
+}
+
+function doHustle(){
+  const desc=document.getElementById("m-desc").value.trim();
+  const amt=parseFloat(document.getElementById("m-amt").value);
+  const sav=parseFloat(document.getElementById("h-sav").value)||0;
+  const spe=parseFloat(document.getElementById("h-spe").value)||0;
+  const cha=parseFloat(document.getElementById("h-cha").value)||0;
+  const alloc=Math.round((sav+spe+cha)*100)/100;
+  if(!desc){document.getElementById("m-err").textContent="Describe what you did";return;}
+  if(!amt||amt<=0){document.getElementById("m-err").textContent="Enter amount earned";return;}
+  if(Math.abs(alloc-amt)>0.5){document.getElementById("m-err").textContent="Must add up to "+fmt(amt);return;}
+  state.hustles=state.hustles||[];
+  state.hustles.push({id:Date.now(),desc,amount:amt,date:today()});
+  if(sav>0){state.savings+=sav;state.transactions.push({id:Date.now(),desc:"Hustle: "+desc+" (savings)",amount:sav,date:today(),type:"credit",bucket:"savings"});}
+  if(spe>0){state.spending+=spe;state.transactions.push({id:Date.now()+1,desc:"Hustle: "+desc+" (spending)",amount:spe,date:today(),type:"credit",bucket:"spending"});}
+  if(cha>0){state.charity+=cha;state.transactions.push({id:Date.now()+2,desc:"Hustle: "+desc+" (charity)",amount:cha,date:today(),type:"credit",bucket:"charity"});}
+  if(sav>0){const match=Math.round(sav*CONFIG.hustleMatchRate);state.savings+=match;state.transactions.push({id:Date.now()+3,desc:"Dad's hustle match: "+desc,amount:match,date:today(),type:"credit",bucket:"savings"});}
+  const newM=checkMilestones();
+  scheduleSave();closeModal();setTab("earn");
+  if(sav>0)toast("Hustle + dad's match! 💡");else toast("Hustle recorded: "+fmt(amt)+" 💡");
+  newM.forEach((m,i)=>setTimeout(()=>toast("🏆 Milestone! KES "+m.milestone.toLocaleString("en-KE")+"!"),800+i*1200));
+}
+
+// ═══════════════════════════════════════════════════════════
+// INVEST MODALS
+// ═══════════════════════════════════════════════════════════
+function showMoveToInvestModal(){
+  showModal(`<div class="movt">💎 Move to investment</div>
+    <p style="font-size:13px;color:var(--ts);margin-bottom:.75rem;font-weight:600">Available in savings: <strong>${fmt(state.savings)}</strong></p>
+    <input type="number" placeholder="Amount to move (KES)" id="mi-amt" min="1" inputmode="numeric">
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doMoveToInvest()">Move 💎</button></div>`);
+}
+
+function doMoveToInvest(){
+  const amt=parseFloat(document.getElementById("mi-amt").value);
+  if(!amt||amt<=0){document.getElementById("m-err").textContent="Enter an amount";return;}
+  if(amt>state.savings){document.getElementById("m-err").textContent="Not enough in savings ("+fmt(state.savings)+")";return;}
+  state.savings-=amt;state.investment=(state.investment||0)+amt;
+  state.transactions.push({id:Date.now(),desc:"Transfer: savings → investment",amount:amt,date:today(),type:"debit",bucket:"savings"});
+  state.transactions.push({id:Date.now()+1,desc:"Transfer: savings → investment",amount:amt,date:today(),type:"credit",bucket:"investment"});
+  scheduleSave();closeModal();setTab("invest");toast("Moved "+fmt(amt)+" to investment 💎");
+}
+
+function showWithdrawInvestModal(){
+  showModal(`<div class="movt">💎 Withdraw from investment</div>
+    <div style="background:var(--pk-pale);border:1.5px solid var(--pk-b);border-radius:12px;padding:.75rem;margin-bottom:.75rem;font-size:12px;color:#9f1239;line-height:1.7;font-weight:700">
+      ⚠️ 5% penalty · streak resets · dad must approve
+    </div>
+    <p style="font-size:13px;color:var(--ts);margin-bottom:.75rem;font-weight:600">Investment balance: <strong>${fmt(state.investment||0)}</strong></p>
+    <input type="text" placeholder="What do you need it for?" id="w-desc" autofocus>
+    <input type="number" placeholder="Amount (KES)" id="w-amt" min="1" inputmode="numeric" oninput="withdrawPreview()">
+    <div id="w-preview" style="font-size:12px;color:var(--tm);margin-bottom:.5rem;min-height:16px;font-weight:700"></div>
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doRequestWithdrawal('investment')">Request withdrawal</button></div>`);
+}
+
+// ═══════════════════════════════════════════════════════════
+// PARENT ACTIONS
+// ═══════════════════════════════════════════════════════════
+function showAllowanceModal(){
+  const alreadyPaid=state.lastAllowanceMonth===thisMonth();
+  showModal(`<div class="movt">Pay allowance manually</div>
+    ${alreadyPaid?`<div style="font-size:13px;color:var(--tw);margin-bottom:.75rem;font-weight:700">⚠️ Already paid this month!</div>`:`<div style="font-size:13px;color:var(--ts);margin-bottom:.75rem;font-weight:600">ℹ️ Auto-pays on the 26th.</div>`}
+    <p style="font-size:13px;color:var(--ts);margin-bottom:1rem;font-weight:600">KES 500 savings · KES 400 spending · KES 100 charity</p>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doAllowance()">Pay KES 1,000</button></div>`);
+}
+
+function doAllowance(){
+  state.savings+=Math.round(CONFIG.allowance*CONFIG.split.savings);
+  state.spending+=Math.round(CONFIG.allowance*CONFIG.split.spending);
+  state.charity+=Math.round(CONFIG.allowance*CONFIG.split.charity);
+  state.lastAllowanceMonth=thisMonth();
+  state.transactions.push({id:Date.now(),desc:"Monthly allowance",amount:1000,date:today(),type:"credit",bucket:"all"});
+  scheduleSave();closeModal();setTab("parent");toast("Allowance paid: "+fmt(1000));
+}
+
+function showGrantModal(){
+  showModal(`<div class="movt">⚡ Grant overdraft</div>
+    <input type="number" placeholder="Amount to lend (KES)" id="m-amt" min="1" inputmode="numeric">
+    <input type="text" placeholder="Reason (optional)" id="m-desc">
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doGrant()">Grant</button></div>`);
+}
+
+function doGrant(){
+  const amt=parseFloat(document.getElementById("m-amt").value);
+  const desc=document.getElementById("m-desc").value.trim()||"Overdraft from dad";
+  if(!amt||amt<=0){document.getElementById("m-err").textContent="Enter a valid amount";return;}
+  state.spending+=amt;state.overdraft+=amt;
+  state.transactions.push({id:Date.now(),desc:"Overdraft: "+desc,amount:amt,date:today(),type:"credit",bucket:"spending"});
+  scheduleSave();closeModal();setTab("parent");toast("Overdraft granted: "+fmt(amt));
+}
+
+function showRepayModal(){
+  showModal(`<div class="movt">⚡ Record repayment</div>
+    <p style="font-size:13px;color:var(--ts);margin-bottom:.75rem;font-weight:600">Overdraft owed: ${fmt(state.overdraft)}</p>
+    <input type="number" placeholder="Amount repaid (KES)" id="m-amt" min="1" max="${state.overdraft}" inputmode="numeric">
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doRepay()">Record</button></div>`);
+}
+
+function doRepay(){
+  const amt=parseFloat(document.getElementById("m-amt").value);
+  if(!amt||amt<=0||amt>state.overdraft){document.getElementById("m-err").textContent="Invalid amount";return;}
+  state.overdraft-=amt;
+  state.transactions.push({id:Date.now(),desc:"Overdraft repayment",amount:amt,date:today(),type:"debit",bucket:"overdraft"});
+  scheduleSave();closeModal();setTab("parent");toast("Repayment recorded: "+fmt(amt));
+}
+
+function showAddChoreModal(){
+  showModal(`<div class="movt">🧹 Add chore / task</div>
+    <input type="text" placeholder="Chore name" id="m-desc" autofocus>
+    <input type="number" placeholder="Reward (KES)" id="m-amt" min="1" inputmode="numeric">
+    <div style="font-size:12px;color:var(--ts);margin-bottom:.5rem;font-weight:700">How is the reward split?</div>
+    ${[["default","Default split (50% savings · 40% spending · 10% charity)"],["spending","All goes to spending"],["manual","I'll allocate manually when approving"]].map(([v,l])=>`<label style="display:flex;align-items:center;gap:8px;font-size:13px;background:var(--s1);border:1.5px solid var(--bd);border-radius:12px;padding:8px 10px;cursor:pointer;margin-bottom:6px;font-weight:700"><input type="radio" name="m-split" value="${v}" ${v==="default"?"checked":""} style="width:auto;margin:0"> ${l}</label>`).join("")}
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doAddChore()">Add chore</button></div>`);
+}
+
+function doAddChore(){
+  const name=document.getElementById("m-desc").value.trim();
+  const reward=parseFloat(document.getElementById("m-amt").value);
+  const splitMode=document.querySelector('input[name="m-split"]:checked')?.value||"default";
+  if(!name){document.getElementById("m-err").textContent="Enter a name";return;}
+  if(!reward||reward<=0){document.getElementById("m-err").textContent="Enter a reward";return;}
+  const newId=Math.max(...state.chores.map(c=>c.id),0)+1;
+  state.chores.push({id:newId,name,reward,splitMode});
+  scheduleSave();closeModal();setTab("parent");toast("Chore added: "+name);
+}
+
+function doApplyInterest(){
+  const interest=Math.round(state.savings*(CONFIG.interestRate/12)*100)/100;
+  state.savings+=interest;state.interestAccrued=(state.interestAccrued||0)+interest;
+  state.lastInterestMonth=thisMonth();
+  state.transactions.push({id:Date.now(),desc:"Monthly interest (5% p.a.)",amount:interest,date:today(),type:"credit",bucket:"savings"});
+  scheduleSave();setTab("parent");toast("Interest applied: +"+fmt(interest));
+}
+
+async function doRefresh(){toast("Refreshing... 🔄");await loadFromCloud();render();}
+
+function doForgetDevice(){
+  if(!confirm("This will remove your sync credentials from this device. You will need to enter them again on next open. Continue?"))return;
+  localStorage.removeItem("kd_api_key");
+  localStorage.removeItem("kd_bin_id");
+  localStorage.removeItem("kanini_dough_v1");
+  CONFIG.jsonbinKey=null;CONFIG.jsonbinId=null;
+  showSetupScreen();
+}
+
+// ═══════════════════════════════════════════════════════════
+// GIFTS & SUNDRY
+// ═══════════════════════════════════════════════════════════
+function showGiftModal(){
+  showModal(`<div class="movt">🎁 Gifts & sundry</div>
+    <select id="m-type" style="margin-bottom:.75rem" onchange="giftTypeChanged()">
+      <option value="received">Money received (gift / birthday / sundry)</option>
+      <option value="given">Gift given (she spent or gave away)</option>
+    </select>
+    <input type="text" placeholder="Description e.g. Birthday money from Grandma" id="m-desc">
+    <input type="number" placeholder="Total amount (KES)" id="m-amt" min="1" inputmode="numeric" oninput="giftAmtChanged()">
+    <div style="font-size:12px;color:var(--ts);margin-bottom:.5rem;font-weight:700" id="m-bucket-label">Allocate across buckets:</div>
+    ${["Savings|m-sav","Spending|m-spe","Charity|m-cha"].map(x=>{const[l,id]=x.split("|");return`<div style="display:flex;align-items:center;gap:8px;margin-bottom:.5rem"><span style="font-size:13px;color:var(--ts);width:70px;font-weight:700">${l}</span><input type="number" id="${id}" placeholder="0" min="0" inputmode="numeric" style="flex:1;margin:0" oninput="updateGiftNote()"></div>`;}).join("")}
+    <div id="m-split-note" style="font-size:12px;color:var(--tm);margin-bottom:.5rem;font-weight:700">Enter total first</div>
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doGiftEntry()">Record 🎁</button></div>`);
+}
+
+function giftAmtChanged(){updateGiftNote();}
+function giftTypeChanged(){
+  const type=document.getElementById("m-type").value;
+  const lbl=document.getElementById("m-bucket-label");
+  if(lbl)lbl.textContent=type==="received"?"Allocate across buckets:":"Deduct from buckets:";
+}
+function updateGiftNote(){
+  const amt=parseFloat(document.getElementById("m-amt")?.value)||0;
+  const s=parseFloat(document.getElementById("m-sav")?.value)||0;
+  const sp=parseFloat(document.getElementById("m-spe")?.value)||0;
+  const c=parseFloat(document.getElementById("m-cha")?.value)||0;
+  const rem=Math.round((amt-(s+sp+c))*100)/100;
+  const el=document.getElementById("m-split-note");if(!el)return;
+  if(!amt){el.textContent="Enter total first";el.style.color="var(--tm)";}
+  else if(rem>0){el.textContent="KES "+Math.round(rem).toLocaleString("en-KE")+" still to allocate";el.style.color="var(--tw)";}
+  else if(rem<0){el.textContent="Over by KES "+Math.abs(Math.round(rem)).toLocaleString("en-KE");el.style.color="var(--td)";}
+  else{el.textContent="✓ Fully allocated";el.style.color="var(--tsu)";}
+}
+function doGiftEntry(){
+  const desc=document.getElementById("m-desc").value.trim();
+  const amt=parseFloat(document.getElementById("m-amt").value);
+  const type=document.getElementById("m-type").value;
+  const sav=parseFloat(document.getElementById("m-sav").value)||0;
+  const spe=parseFloat(document.getElementById("m-spe").value)||0;
+  const cha=parseFloat(document.getElementById("m-cha").value)||0;
+  const alloc=Math.round((sav+spe+cha)*100)/100;
+  if(!desc){document.getElementById("m-err").textContent="Add a description";return;}
+  if(!amt||amt<=0){document.getElementById("m-err").textContent="Enter a valid amount";return;}
+  if(Math.abs(alloc-amt)>0.5){document.getElementById("m-err").textContent="Bucket amounts must equal "+fmt(amt);return;}
+  const isCredit=type==="received";const sign=isCredit?1:-1;const txType=isCredit?"credit":"debit";
+  if(!isCredit){
+    if(sav>state.savings){document.getElementById("m-err").textContent="Not enough in savings";return;}
+    if(spe>state.spending){document.getElementById("m-err").textContent="Not enough in spending";return;}
+    if(cha>state.charity){document.getElementById("m-err").textContent="Not enough in charity";return;}
+  }
+  if(sav>0){state.savings+=sign*sav;state.transactions.push({id:Date.now(),desc:desc+(spe>0||cha>0?" (savings)":""),amount:sav,date:today(),type:txType,bucket:"savings"});}
+  if(spe>0){state.spending+=sign*spe;state.transactions.push({id:Date.now()+1,desc:desc+(sav>0||cha>0?" (spending)":""),amount:spe,date:today(),type:txType,bucket:"spending"});}
+  if(cha>0){state.charity+=sign*cha;state.transactions.push({id:Date.now()+2,desc:desc+(sav>0||spe>0?" (charity)":""),amount:cha,date:today(),type:txType,bucket:"charity"});}
+  const newM=checkMilestones();
+  scheduleSave();closeModal();setTab("parent");
+  toast((isCredit?"Received: ":"Gift given: ")+fmt(amt)+" 🎁");
+  newM.forEach((m,i)=>setTimeout(()=>toast("🏆 Milestone! KES "+m.milestone.toLocaleString("en-KE")+"!"),800+i*1200));
+}
+
+// ═══════════════════════════════════════════════════════════
+// GOAL / WISHES / CHARITY IMPACT
+// ═══════════════════════════════════════════════════════════
+function showSetGoalModal(){
+  const g=state.savingsGoal||{};
+  showModal(`<div class="movt">🎯 Savings goal</div>
+    <input type="text" placeholder="What are you saving for? e.g. New bicycle" id="g-name" value="${g.name||""}" autofocus>
+    <input type="number" placeholder="Target amount (KES)" id="g-target" min="1" inputmode="numeric" value="${g.target||""}">
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      ${g.target>0?`<button class="btn" onclick="doClearGoal()">Clear</button>`:""}
+      <button class="btn primary" onclick="doSetGoal()">Save goal 🎯</button>
+    </div>`);
+}
+function doSetGoal(){
+  const name=document.getElementById("g-name").value.trim();
+  const target=parseFloat(document.getElementById("g-target").value);
+  if(!name){document.getElementById("m-err").textContent="Give your goal a name";return;}
+  if(!target||target<=0){document.getElementById("m-err").textContent="Enter a target amount";return;}
+  state.savingsGoal={name,target};scheduleSave();closeModal();setTab("home");toast("Goal set: "+name+" 🎯");
+}
+function doClearGoal(){state.savingsGoal={name:"",target:0};scheduleSave();closeModal();setTab("home");}
+
+function showWishesModal(){
+  const wishes=state.wishes||[];
+  const wishList=wishes.map((w,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;background:var(--s1);border-radius:10px;padding:.5rem .75rem;margin-bottom:6px"><div><div style="font-size:13px;font-weight:700">${w.name}</div><div style="font-size:11px;color:var(--tm)">${fmt(w.price)}${state.savings>=w.price?' ✅ Can afford!':' · need '+fmt(w.price-state.savings)+' more'}</div></div><button onclick="removeWish(${i})" style="background:none;border:none;cursor:pointer;font-size:16px;color:var(--tm)">✕</button></div>`).join("")||`<div style="font-size:13px;color:var(--tm);padding:.75rem;font-weight:600">No wishes yet — add one!</div>`;
+  showModal(`<div class="movt">🌟 Wish list</div>
+    <div style="max-height:200px;overflow-y:auto;margin-bottom:.75rem">${wishList}</div>
+    <input type="text" placeholder="I wish for... e.g. Crochet kit" id="w-name">
+    <input type="number" placeholder="Price (KES)" id="w-price" min="1" inputmode="numeric">
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Done</button><button class="btn primary" onclick="doAddWish()">Add wish 🌟</button></div>`);
+}
+function doAddWish(){
+  const name=document.getElementById("w-name").value.trim();
+  const price=parseFloat(document.getElementById("w-price").value);
+  if(!name){document.getElementById("m-err").textContent="Name your wish";return;}
+  if(!price||price<=0){document.getElementById("m-err").textContent="Enter a price";return;}
+  state.wishes=state.wishes||[];
+  state.wishes.push({name,price});
+  scheduleSave();showWishesModal();
+}
+function removeWish(i){state.wishes.splice(i,1);scheduleSave();showWishesModal();}
+
+function showCharityImpactModal(){
+  const log=state.charityLog||[];
+  const total=log.reduce((s,x)=>s+x.amount,0);
+  const byCause={};log.forEach(x=>{const c=x.category||"Other";byCause[c]=(byCause[c]||0)+x.amount;});
+  const impactMap={"🍽️ Food":"school meals (KES 50 each)","📚 Education":"exercise books (KES 80 each)","🐾 Animals":"bags of pet food (KES 200 each)","👧 Children":"pencil sets for children (KES 100 each)","💊 Health":"oral rehydration sachets (KES 20 each)","🌍 Environment":"tree seedlings planted (KES 30 each)","💜 Other":"meaningful contributions"};
+  const causeRows=Object.entries(byCause).map(([c,a])=>{
+    const impact=impactMap[c]||"meaningful contributions";
+    const unit=parseInt(impact.match(/KES (\d+)/)?.[1])||100;
+    const count=Math.floor(a/unit);
+    return`<div style="background:var(--s1);border-radius:12px;padding:.75rem;margin-bottom:8px"><div style="font-size:13px;font-weight:800;color:var(--pu)">${c}</div><div style="font-size:13px;font-weight:600;color:var(--ts)">Given: ${fmt(a)}</div><div style="font-size:12px;color:var(--tsu);font-weight:700">That's about ${count} ${impact}! 💜</div></div>`;
+  }).join("")||`<div style="font-size:13px;color:var(--tm);font-weight:600">Start giving to see your impact!</div>`;
+
+  showModal(`<div class="movt">💜 Charity impact</div>
+    <div style="background:var(--pu-pale);border-radius:14px;padding:.85rem;margin-bottom:.75rem;text-align:center">
+      <div style="font-size:28px;font-weight:800;color:var(--pu)">${fmt(total)}</div>
+      <div style="font-size:12px;color:var(--ts);font-weight:700">total given to charity 💜</div>
+    </div>
+    <div style="max-height:280px;overflow-y:auto">${causeRows}</div>
+    <div class="mbtns" style="margin-top:.75rem"><button class="btn primary" style="width:100%" onclick="closeModal()">Amazing work! 🎉</button></div>`);
+}
+
+// ═══════════════════════════════════════════════════════════
+// MESSAGES
+// ═══════════════════════════════════════════════════════════
+function showParentMessageModal(){
+  showModal(`<div class="movt">💌 Message Kanini</div>
+    <input type="text" placeholder="Type your message..." id="msg-text" autofocus>
+    <div class="merr" id="m-err"></div>
+    <div class="mbtns"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="doSendMessage('parent')">Send 💌</button></div>`);
+}
+
+// ═══════════════════════════════════════════════════════════
+// PIN
+// ═══════════════════════════════════════════════════════════
+function parentTab(){showPin("Parent access","Enter your 4-digit PIN",ok=>{if(ok){currentTab="parent";render();}});}
+function showPin(title,sub,cb){pinBuffer="";pinCallback=cb;document.getElementById("pin-layer").innerHTML=renderPin(title,sub,"");}
+function renderPin(title,sub,err){
+  const dots=Array.from({length:4},(_,i)=>`<div class="pin-dot ${i<pinBuffer.length?"filled":""}"></div>`).join("");
+  return`<div class="pin-screen">
+    <div class="pin-title">${title}</div>
+    <div class="pin-sub">${sub}</div>
+    <div class="pin-dots">${dots}</div>
+    <div class="pin-err">${err}</div>
+    <div class="pin-pad">
+      ${[1,2,3,4,5,6,7,8,9].map(n=>`<div class="pin-key" onclick="pinKey('${n}')">${n}</div>`).join("")}
+      <div></div>
+      <div class="pin-key" onclick="pinKey('0')">0</div>
+      <div class="pin-key" onclick="pinKey('del')"><i class="ti ti-backspace"></i></div>
+    </div>
+    <button class="btn" style="max-width:160px;background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3)" onclick="pinCancel()">Cancel</button>
+  </div>`;
+}
+function pinKey(k){
+  if(k==="del")pinBuffer=pinBuffer.slice(0,-1);
+  else if(pinBuffer.length<4)pinBuffer+=k;
+  if(pinBuffer.length===4){
+    if(pinBuffer===CONFIG.parentPin){document.getElementById("pin-layer").innerHTML="";if(pinCallback)pinCallback(true);}
+    else{document.getElementById("pin-layer").innerHTML=renderPin("Parent access","Wrong PIN, try again","Incorrect PIN");pinBuffer="";}
+    return;
+  }
+  document.getElementById("pin-layer").innerHTML=renderPin("Parent access","Enter your 4-digit PIN","");
+}
+function pinCancel(){pinBuffer="";document.getElementById("pin-layer").innerHTML="";if(pinCallback)pinCallback(false);}
+
+// Register service worker for PWA install + offline support
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/kaninis-dough/sw.js')
+      .catch(() => {}); // fail silently if not supported
+  });
+}
+
+boot();
+</script>
+</body>
+</html>
